@@ -17,7 +17,7 @@ const page = await browser.newPage();
 await page.evaluateOnNewDocument(() => {
   if (!location.pathname.includes("/app/")) return;
   let a = 20261028; Math.random = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  try { localStorage.clear(); localStorage.setItem("bmc-tutorial-done", "1"); } catch {}
+  try { localStorage.clear(); localStorage.setItem("bmc-tutorial-done", "1"); localStorage.setItem("bmc-consent", "no"); } catch {}
 });
 await page.goto(URL, { waitUntil: "networkidle0" });
 await page.evaluate(() => document.fonts.ready);
