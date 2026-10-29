@@ -18,7 +18,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#1c100b
 /* Opening: a deck of cards like the app's, swiped away one by one. Each line is scaled so the block is one even width. */
 .dcard{position:absolute;left:24px;top:40px;width:492px;height:880px;border-radius:32px;z-index:5;pointer-events:none}
 .face{position:absolute;inset:0;border-radius:inherit;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35)}
-.face .l{line-height:1.1;font-weight:400}
+.face .l{line-height:1.06;font-weight:400}
 .orange{background:radial-gradient(120% 80% at 50% 30%,#e65a3f 0%,#dd492f 45%,#b9361f 100%);color:#fff7f1}
 .ink{background:#2a1912;color:#fff7f1}
 .cream{background:#fff7f1;color:#1c100b}
@@ -42,7 +42,7 @@ iframe{position:absolute;left:0;top:44px;width:375px;height:768px;border:0}
 
 /* End card */
 .end{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 30%,#e65a3f 0%,#dd492f 45%,#b9361f 100%);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 70px;clip-path:circle(0px at 270px 548px);z-index:30;pointer-events:none}
-.end .q .l{line-height:1.1;font-weight:400}
+.end .q .l{line-height:1.06;font-weight:400}
 .end .cta{margin-top:44px;font-size:22px;font-weight:600;background:#fff7f1;color:#dd492f;border-radius:999px;padding:13px 28px;transform:scale(0)}
 .end .credit{position:absolute;bottom:40px;left:0;right:0;font-size:14px}
 .end .credit .l{display:flex;justify-content:center;align-items:center;gap:7px;opacity:.85}
@@ -98,7 +98,11 @@ function popApp(){
   document.querySelectorAll(".status,.island,.home").forEach(e => e.animate([{ opacity: 0 }, { opacity: e.classList.contains("home") ? .85 : 1 }], { duration: 400, delay: 200, fill: "forwards" }));
 }
 const lines = el => [...el.querySelectorAll(".l")];
+// Sound cues: wall-clock seconds (same clock as the screencast frame timestamps), picked up by sfx.mjs
+window.sfx = [];
+const cue = (type, inMs = 0, v = 0) => sfx.push([Date.now() / 1000 + inMs / 1000, type, v]);
 function rise(el, gap = 90, delay = 0){
+  lines(el).forEach((l, i) => cue("line", delay + i * gap, i));
   return Promise.all(lines(el).map((l, i) => l.animate([{ transform: "translateY(140%)" }, { transform: "none" }], { ...MASK_IN, delay: delay + i * gap }).finished));
 }
 function sink(el, gap = 45){
@@ -132,7 +136,7 @@ window.reel = {
   async show(i){
     const f = this.cards[i].firstChild, blur = this.scenes[i].blur ?? -1;
     await Promise.all(lines(f).map((l, k) => {
-      l.style.transform = "";
+      l.style.transform = ""; cue("line", k * 70, k);
       if (k === blur) l.animate([{ filter: "blur(9px)", opacity: .25 }, { filter: "blur(9px)", opacity: .25, offset: .35 }, { filter: "none", opacity: 1 }], { duration: 1600, delay: k * 70, easing: OUT, fill: "backwards" });
       return l.animate([{ transform: "translateY(230%)" }, { transform: "none" }], { duration: 620, delay: k * 70, easing: OUT, fill: "backwards" }).finished;
     }));
@@ -141,6 +145,7 @@ window.reel = {
   async swipe(i, dir){
     const c = this.cards[i], dx = dir * 120;
     await c.animate([{ transform: "none" }, { transform: `translateX(${-dir * 16}px) rotate(${-dir * 2.5}deg)`, offset: .3 }, { transform: `translate(${dx}px,-6px) rotate(${dx / 18}deg)` }], { duration: 520, easing: "cubic-bezier(.5,0,.3,1)", fill: "forwards" }).finished;
+    cue("swipe", -280, dir);
     c.animate([{ transform: `translate(${dx}px,-6px) rotate(${dx / 18}deg)` }, { transform: `translate(${dir * 700}px,60px) rotate(${dir * 30}deg)` }], { duration: 400, easing: "cubic-bezier(.4,0,1,.7)", fill: "forwards" }).finished.then(() => c.remove());
     await wait(90);
     this.cards.slice(i + 1).forEach((n, j) => { const to = pose(Math.min(j, 2));
@@ -158,7 +163,7 @@ window.reel = {
     await wait(380);
     document.querySelector(".phone").animate([{ opacity: 0, transform: "scale(1.12)" }, { opacity: 1, transform: "none" }], { duration: 900, easing: MORPH, fill: "forwards" });
     await wait(520);
-    c.remove(); popApp();
+    c.remove(); popApp(); cue("pop");
     await wait(420);
     const t = $("top"); t.innerHTML = ""; const mk = lineEl('<img class="mark" src="app/img/wordmark.svg" alt="">'); t.appendChild(mk);
     await rise(t); await wait(300);
@@ -185,6 +190,7 @@ window.reel = {
     lines(e).forEach(l => l.style.transform = "translateY(230%)");
     await wait(520);
     const [q1, q2, cr] = lines(e);
+    [q1, q2, cr].forEach((l, i) => cue("line", [0, 110, 760][i], i)); cue("pop", 560);
     [q1, q2].forEach((l, i) => l.animate([{ transform: "translateY(230%)" }, { transform: "none" }], { duration: 640, delay: i * 110, easing: OUT, fill: "forwards" }));
     e.querySelector(".cta").animate([{ transform: "scale(0)" }, { transform: "none" }], { duration: 900, delay: 520, easing: SPRING, fill: "forwards" });
     cr.animate([{ transform: "translateY(230%)" }, { transform: "none" }], { duration: 640, delay: 760, easing: OUT, fill: "forwards" });

@@ -10,3 +10,4 @@ cd check
 ffmpeg -v error -y -i t1.5.jpg -i t4.jpg -i t7.jpg -i t10.5.jpg -i t12.5.jpg -i t15.jpg -filter_complex hstack=inputs=6 sheet1.jpg
 ffmpeg -v error -y -i t18.jpg -i t22.jpg -i t26.jpg -i t31.jpg -i t36.jpg -i t42.jpg -filter_complex hstack=inputs=6 sheet2.jpg
 ffprobe -v error -show_entries format=duration -of csv=p=0 ../reel.mp4
+cd .. && node sfx.mjs && mv reel-sfx.mp4 reel.mp4

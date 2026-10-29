@@ -56,6 +56,7 @@ async function swipe(dir){ // drag the top card left (-1) or right (1)
   await page.evaluate((x, y) => reel.finger(x, y, true, true), px, py);
   await page.mouse.down(); await sleep(80);
   await moveTo(px + dir * 420, py - 60, 520, true);
+  await page.evaluate(d => cue("swipe", -280, d), dir);
   await page.mouse.up();
   await page.evaluate((x, y) => reel.finger(x, y, true, false), fx, fy);
   await sleep(200);
@@ -117,6 +118,7 @@ await tap(saved.x, saved.y); await hide(); await sleep(3600);
 
 await page.evaluate(() => reel.end()); await sleep(4200);
 await rec.stop();
+writeFileSync("sfx.json", JSON.stringify(await page.evaluate(() => window.sfx)));
 await app.evaluate(() => { try { player.ctrl && player.ctrl.pause(); } catch {} });
 await browser.close();
 console.log("recorded", frames.length, "frames");
