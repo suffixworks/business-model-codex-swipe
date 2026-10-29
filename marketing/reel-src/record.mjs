@@ -61,6 +61,7 @@ async function swipe(dir){ // drag the top card left (-1) or right (1)
   await page.evaluate((x, y) => reel.finger(x, y, true, false), fx, fy);
   await sleep(200);
 }
+const cuts = [];
 const cap = (k, t) => page.evaluate((k, t) => reel.caption(k, t), k, t);
 
 rmSync("frames", { recursive: true, force: true }); mkdirSync("frames");
@@ -106,7 +107,13 @@ await tap(187, 60); await sleep(700);
 await cap("4 · กด ▶", "ฟังได้ทันที<br>ในหน้าเดิม");
 await sleep(600);
 const play = await rect("#bPlay");
-await tap(play.x, play.y); await hide(); await sleep(3200);
+await tap(play.x, play.y); await hide(); await sleep(60);
+// The Spotify embed takes a few seconds to load the episode; cut that wait out of the video
+const now = () => page.evaluate(() => Date.now() / 1000);
+const cutFrom = await now();
+for (let i = 0; i < 150 && !(await app.evaluate(() => player.dur > 0)); i++) await sleep(100);
+await sleep(750); cuts.push([cutFrom, await now()]);
+await sleep(2400);
 
 await cap("5 · ปัดต่อได้", "ฟังไปด้วย<br>หาคำถามต่อไปด้วย");
 await sleep(600); await swipe(-1); await sleep(800); await swipe(1); await sleep(1000);
@@ -118,6 +125,7 @@ await tap(saved.x, saved.y); await hide(); await sleep(3600);
 
 await page.evaluate(() => reel.end()); await sleep(4200);
 await rec.stop();
+writeFileSync("cuts.json", JSON.stringify(cuts));
 writeFileSync("sfx.json", JSON.stringify(await page.evaluate(() => window.sfx)));
 await app.evaluate(() => { try { player.ctrl && player.ctrl.pause(); } catch {} });
 await browser.close();

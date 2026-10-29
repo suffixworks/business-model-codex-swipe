@@ -2,10 +2,11 @@
 // All sounds are synthesised here, so there are no audio files to license.
 import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
+import { retime } from "./timeline.mjs";
 
 const SR = 44100;
 const frames = JSON.parse(readFileSync("frames.json")), cues = JSON.parse(readFileSync("sfx.json"));
-const t0 = frames[0][1], dur = frames.at(-1)[1] - t0 + 0.6;
+const t0 = frames[0][1], dur = retime(frames.at(-1)[1]) - t0 + 0.6;
 const L = new Float32Array(Math.ceil(dur * SR)), R = new Float32Array(L.length);
 let seed = 7; const noise = () => (seed = (seed * 16807) % 2147483647) / 1073741823.5 - 1;
 
@@ -51,7 +52,7 @@ function place(buf, at, pan = 0){ const s = Math.round(at * SR), gl = Math.cos((
   for (let k = 0; k < buf.length; k++) { const j = s + k; if (j < 0 || j >= L.length) continue; L[j] += buf[k] * gl * 1.41; R[j] += buf[k] * gr * 1.41; } }
 
 for (const [t, type, v] of cues) {
-  const at = t - t0;
+  const at = retime(t) - t0;
   if (type === "line") place(level(tick(v), .32), at);
   if (type === "swipe") place(level(SWIPES[SWIPE](), .4), at + .28, v * .4); // cue leads the fling by 280ms
   if (type === "pop") place(level(pop(), .45), at);

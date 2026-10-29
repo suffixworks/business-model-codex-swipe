@@ -1,8 +1,5 @@
 set -e
-node -e '
-const f=require("./frames.json");let out="ffconcat version 1.0\n";
-for(let i=0;i<f.length;i++){const d=i<f.length-1?f[i+1][1]-f[i][1]:0.5;out+=`file ${f[i][0]}\nduration ${d.toFixed(4)}\n`}
-out+=`file ${f.at(-1)[0]}\n`;require("fs").writeFileSync("list.txt",out)'
+node timeline.mjs
 ffmpeg -y -v error -f concat -safe 0 -i list.txt -vf "fps=30,scale=out_range=tv,format=yuv420p" -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:v libx264 -preset slow -crf 18 -movflags +faststart -r 30 reel.mp4
 mkdir -p check; rm -f check/*
 for t in 1.5 4 7 10.5 12.5 15 18 22 26 31 36 42; do ffmpeg -v error -y -ss $t -i reel.mp4 -frames:v 1 -vf scale=270:-1 check/t$t.jpg; done
