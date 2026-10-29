@@ -121,9 +121,10 @@ await sleep(600); await swipe(-1); await sleep(800); await swipe(1); await sleep
 await cap("6 · Playlist ของคุณ", "รวมคำถามที่เก็บไว้<br>จบตอนหนึ่ง เล่นตอนต่อไปให้เอง");
 await sleep(600);
 const saved = await rect("#savedBtn");
-await tap(saved.x, saved.y); await hide(); await sleep(3600);
+await tap(saved.x, saved.y); await hide(); await sleep(1700);
+await tap(187, 60); await hide(); await sleep(450); // close the list so the end card can grow from the top card
 
-await page.evaluate(() => reel.end()); await sleep(4200);
+await page.evaluate(s => reel.end(s), process.env.END || "fling"); await sleep(4200);
 await rec.stop();
 writeFileSync("cuts.json", JSON.stringify(cuts));
 writeFileSync("sfx.json", JSON.stringify(await page.evaluate(() => window.sfx)));

@@ -180,15 +180,52 @@ window.reel = {
   // iframe (app) coordinates -> page coordinates
   map(x, y){ const r = $("screen").getBoundingClientRect(), s = r.width / 375; return [r.left + x * s, r.top + (44 + y) * s]; },
   // Camera pushes into the phone while the orange closes over it, then the end card builds up
-  async end(){
+  // Other endings to compare. fling: the phone is swiped away like a card, revealing the end card behind it.
+  // card: the end card rises from the bottom as one more card of the opening deck.
+  async endAlt(style){
     sink($("top"), 30);
-    $("cam").animate([{ transform: "none" }, { transform: "translateY(-68px) scale(1.72)" }], { duration: 760, easing: INOUT, fill: "forwards" });
-    await wait(300);
-    const e = $("end");
-    e.animate([{ clipPath: "circle(0px at 270px 480px)" }, { clipPath: "circle(1150px at 270px 480px)" }], { duration: 700, easing: INOUT, fill: "forwards" });
+    const e = $("end"), ph = document.querySelector(".phone");
     fitBlock(e.querySelector(".q"));
     lines(e).forEach(l => l.style.transform = "translateY(230%)");
-    await wait(520);
+    e.style.clipPath = "none";
+    if (style === "fling") {
+      e.style.zIndex = 1;
+      e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, fill: "forwards" });
+      await wait(250);
+      await ph.animate([{ transform: "none" }, { transform: "translateX(-16px) rotate(-2.5deg)", offset: .3 }, { transform: "translate(120px,-6px) rotate(6.7deg)" }], { duration: 520, easing: "cubic-bezier(.5,0,.3,1)", fill: "forwards" }).finished;
+      cue("swipe", -280, 1);
+      ph.animate([{ transform: "translate(120px,-6px) rotate(6.7deg)" }, { transform: "translate(700px,60px) rotate(30deg)" }], { duration: 400, easing: "cubic-bezier(.4,0,1,.7)", fill: "forwards" });
+      await wait(250);
+    } else {
+      Object.assign(e.style, { left: "24px", top: "40px", right: "auto", bottom: "auto", width: "492px", height: "880px", borderRadius: "32px", padding: "0 46px", boxShadow: "0 18px 50px rgba(0,0,0,.35)" });
+      ph.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(-40px) scale(.94)", opacity: .0 }], { duration: 700, delay: 100, easing: OUT, fill: "forwards" });
+      e.animate([{ transform: "translateY(980px)" }, { transform: "none" }], { duration: 900, easing: BOUNCE, fill: "backwards" });
+      await wait(450);
+    }
+    const [q1, q2, cr] = lines(e);
+    [q1, q2, cr].forEach((l, i) => cue("line", [0, 110, 760][i], i)); cue("pop", 560);
+    [q1, q2].forEach((l, i) => l.animate([{ transform: "translateY(230%)" }, { transform: "none" }], { duration: 640, delay: i * 110, easing: OUT, fill: "forwards" }));
+    e.querySelector(".cta").animate([{ transform: "scale(0)" }, { transform: "none" }], { duration: 900, delay: 520, easing: SPRING, fill: "forwards" });
+    cr.animate([{ transform: "translateY(230%)" }, { transform: "none" }], { duration: 640, delay: 760, easing: OUT, fill: "forwards" });
+  },
+  async end(style = "grow"){
+    if (style !== "grow") return this.endAlt(style);
+    // The app's top card grows out of the phone to fill the frame and becomes the end card (the opening in reverse)
+    sink($("top"), 30);
+    const top = [...appDoc().querySelectorAll(".deck .card:not(.gone)")].at(-1), r = top.getBoundingClientRect();
+    const [x0, y0] = this.map(r.left, r.top), [x1, y1] = this.map(r.right, r.bottom), k = (x1 - x0) / 2 / r.width;
+    const g = document.createElement("div"); g.style.cssText = "position:absolute;z-index:29;background:#dd492f";
+    $("stage").appendChild(g);
+    const e = $("end");
+    fitBlock(e.querySelector(".q"));
+    lines(e).forEach(l => l.style.transform = "translateY(230%)");
+    await wait(250);
+    const from = { left: x0 / 2 + "px", top: y0 / 2 + "px", width: (x1 - x0) / 2 + "px", height: (y1 - y0) / 2 + "px", borderRadius: 22 * k + "px" };
+    g.animate([{ ...from, opacity: 0 }, { ...from, opacity: 1, offset: .12 }, { left: "0px", top: "0px", width: "540px", height: "960px", borderRadius: "0px", opacity: 1 }], { duration: 950, easing: MORPH, fill: "forwards" });
+    document.querySelector(".phone").animate([{ transform: "none" }, { transform: "scale(.92)", opacity: 0 }], { duration: 700, delay: 150, easing: OUT, fill: "forwards" });
+    await wait(560);
+    e.style.clipPath = "none"; e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, fill: "forwards" });
+    setTimeout(() => g.remove(), 400);
     const [q1, q2, cr] = lines(e);
     [q1, q2, cr].forEach((l, i) => cue("line", [0, 110, 760][i], i)); cue("pop", 560);
     [q1, q2].forEach((l, i) => l.animate([{ transform: "translateY(230%)" }, { transform: "none" }], { duration: 640, delay: i * 110, easing: OUT, fill: "forwards" }));
