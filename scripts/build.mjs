@@ -27,6 +27,10 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 const hash = s => createHash("sha1").update(s).digest("hex").slice(0, 10);
 const exists = p => access(p).then(() => true, () => false);
 const questionText = e => e.q.map(p => p.join(" ")).join(" ");
+// JSON-LD block; "<" is escaped so question text can never close the script tag
+const ldJson = data => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>`;
+const showUrl = "https://open.spotify.com/show/" + config.showId;
+const series = { "@type": "PodcastSeries", name: "Business Model Codex", url: `${site}/` };
 
 // ---------- data + config for the app ----------
 await writeFile(join(PUB, "episodes.js"), "window.EP=" + JSON.stringify(eps.map(({ n, id, q, hook, co }) => ({ n, id, q, hook, co }))) + ";\n");
@@ -40,7 +44,17 @@ let index = await readFile(join(PUB, "index.html"), "utf8");
 index = index
   .replace(/(<meta property="og:image" content=")[^"]*(")/, `$1${site}/og/default.png$2`)
   .replace(/\n<meta property="og:url"[^\n]*/, "")
-  .replace(/(<meta property="og:image" content="[^"]*">)/, `$1\n<meta property="og:url" content="${site}/">`);
+  .replace(/(<meta property="og:image" content="[^"]*">)/, `$1\n<meta property="og:url" content="${site}/">`)
+  .replace(/\n<link rel="canonical"[^\n]*/, "")
+  .replace(/\n<script type="application\/ld\+json">[^\n]*/, "")
+  .replace("</head>", () => `<link rel="canonical" href="${site}/">\n${ldJson({
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebSite", name: "Business Model Codex", url: `${site}/`, inLanguage: "th" },
+      { ...series, description: index.match(/<meta name="description" content="([^"]*)"/)[1], inLanguage: "th",
+        image: `${site}/og/default.png`, sameAs: [showUrl], author: { "@type": "Organization", name: "SUFFIX", url: "https://suffix.works" } },
+    ],
+  })}\n</head>`);
 await writeFile(join(PUB, "index.html"), index);
 
 // ---------- question pages: /ep/<n>/ is a real page (question, hook, company, Spotify player) that search engines can index ----------
@@ -75,6 +89,11 @@ for (const [i, e] of eps.entries()) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="../../ep.css">
+${ldJson({
+  "@context": "https://schema.org", "@type": "PodcastEpisode", url, name: title, episodeNumber: e.n,
+  description: e.hook, inLanguage: "th", image: `${site}/og/${e.n}.png`, sameAs: [`https://open.spotify.com/episode/${e.id}`],
+  about: { "@type": "Organization", name: e.co }, partOfSeries: series,
+})}
 </head>
 <body>
 <div class="page">
