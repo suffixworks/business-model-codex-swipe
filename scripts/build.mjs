@@ -60,9 +60,15 @@ await writeFile(join(PUB, "index.html"), index);
 // ---------- question pages: /ep/<n>/ is a real page (question, hook, company, Spotify player) that search engines can index ----------
 await rm(join(PUB, "ep"), { recursive: true, force: true });
 const firstLine = e => e.q[0].join(" ");
+// Optional write-up from the episode script: "summary": [{ "h": "heading", "p": ["paragraph", ...] }, ...]
+// Episodes without one keep the short page. A future ad unit belongs between two sections, never next to the player or the links.
+const story = e => `<section class="story">
+${e.summary.map(s => `<h2>${esc(s.h)}</h2>\n${s.p.map(t => `<p>${esc(t)}</p>`).join("\n")}`).join("\n")}
+</section>`;
 for (const [i, e] of eps.entries()) {
   const url = `${site}/ep/${e.n}/`, title = questionText(e), desc = `EP.${e.n} ${e.co} · ${e.hook}`;
-  const prev = eps[i - 1], next = eps[i + 1];
+  const prev = eps[i - 1], next = eps[i + 1], long = !!e.summary?.length;
+  const swipe = '<a class="btn main" href="../../">ปัดคำถามอื่น</a>';
   const html = `<!doctype html>
 <html lang="th">
 <head>
@@ -105,12 +111,13 @@ ${ldJson({
 <div class="foot"><p>${esc(e.hook)}</p><b>${esc(e.co)}</b></div>
 </article>
 <iframe class="player" title="ฟัง EP.${e.n} บน Spotify" src="https://open.spotify.com/embed/episode/${e.id}?theme=0" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-<div class="btns">
-<a class="btn main" href="../../">ปัดคำถามอื่น</a>
-<a class="btn ghost" href="https://open.spotify.com/episode/${e.id}" target="_blank" rel="noopener">เปิดในแอป Spotify</a>
+<div class="btns${long ? " pair" : ""}">
+${long ? "" : swipe + "\n"}<a class="btn ghost" href="https://open.spotify.com/episode/${e.id}" target="_blank" rel="noopener">เปิดในแอป Spotify</a>
 <button class="btn ghost" id="share" type="button">แชร์คำถามนี้</button>
 </div>
-<nav class="pn" aria-label="คำถามอื่น">${prev ? `<a class="prev" href="../${prev.n}/"><small>← EP.${prev.n}</small><span>${esc(firstLine(prev))}</span></a>` : "<span></span>"}${next ? `<a class="next" href="../${next.n}/"><small>EP.${next.n} →</small><span>${esc(firstLine(next))}</span></a>` : ""}</nav>
+${long ? `${story(e)}
+${swipe}
+` : ""}<nav class="pn" aria-label="คำถามอื่น">${prev ? `<a class="prev" href="../${prev.n}/"><small>← EP.${prev.n}</small><span>${esc(firstLine(prev))}</span></a>` : "<span></span>"}${next ? `<a class="next" href="../${next.n}/"><small>EP.${next.n} →</small><span>${esc(firstLine(next))}</span></a>` : ""}</nav>
 </main>
 <footer class="credit">Created by <a href="https://suffix.works" target="_blank" rel="noopener"><img src="../../img/suffix.svg" alt="SUFFIX" width="320" height="63"></a></footer>
 </div>
