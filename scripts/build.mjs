@@ -33,7 +33,7 @@ const showUrl = "https://open.spotify.com/show/" + config.showId;
 const series = { "@type": "PodcastSeries", name: "Business Model Codex", url: `${site}/` };
 
 // ---------- data + config for the app ----------
-await writeFile(join(PUB, "episodes.js"), "window.EP=" + JSON.stringify(eps.map(({ n, id, q, hook, co }) => ({ n, id, q, hook, co }))) + ";\n");
+await writeFile(join(PUB, "episodes.js"), "window.EP=" + JSON.stringify(eps.map(({ n, id, q, hook, co, summary }) => ({ n, id, q, hook, co, ...(summary?.length && { sum: 1 }) }))) + ";\n");
 await writeFile(join(PUB, "config.js"), "window.CONFIG=" + JSON.stringify({
   ga4: config.ga4 || "",
   showUrl: "https://open.spotify.com/show/" + config.showId,

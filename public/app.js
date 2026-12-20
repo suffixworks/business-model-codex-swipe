@@ -198,9 +198,10 @@ function closeSheet(){ $("sheet").classList.remove("on"); $("scrim").classList.r
 function openEp(e){
   const isSaved = saved.includes(e.n);
   track("open_detail", e);
+  const playing = player.ep && !player.isPaused; // the summary opens in a new tab then, so the episode keeps playing
   openSheet(`<div class="lbl">EP.${e.n}</div>
    <p class="sq">${e.q.map(p => `<span>${p.map(esc).join(" ")}</span>`).join("")}</p>
-   <div class="ep-box"><p>${esc(e.hook)}</p><b>${esc(e.co)}</b></div>
+   <div class="ep-box"><p>${esc(e.hook)}</p><b>${esc(e.co)}</b>${e.sum ? `<a class="read" data-read="${e.n}" href="ep/${e.n}/"${playing ? ' target="_blank" rel="noopener"' : ""}>อ่านสรุปตอนนี้ →</a>` : ""}</div>
    <div class="btns"><button class="btn sp" data-play="${e.n}">▶ ฟังเลย</button>
    <button class="btn ghost" data-save="${e.n}" ${isSaved ? "disabled" : ""}>${isSaved ? "เก็บไว้แล้ว" : "เก็บไว้ฟัง"}</button>
    <button class="btn ghost" data-share="${e.n}">แชร์คำถามนี้</button></div>
@@ -239,6 +240,8 @@ $("sheetBody").addEventListener("click", ev => {
   }
   if (p) { const kind = $("sheet").dataset.kind; play(byN(+p.dataset.play), kind === "saved" ? "saved" : "detail"); closeSheet(); }
   if (sh) share(byN(+sh.dataset.share));
+  const rd = ev.target.closest("[data-read]");
+  if (rd) track("read_summary", byN(+rd.dataset.read));
 });
 
 /* ---------- Player: one Spotify embed, switched with loadUri ---------- */
