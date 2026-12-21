@@ -102,8 +102,12 @@ body{background:var(--ink);color:var(--paper);font-family:var(--body);-webkit-fo
 .ep-box{border-left:3px solid var(--brand);padding:2px 0 2px 14px;display:flex;flex-direction:column;gap:4px}
 .ep-box p{margin:0;font-size:15px;line-height:1.6}
 .ep-box b{font-size:13px;font-weight:600;color:var(--muted)}
-.ep-box .read{display:flex;align-items:center;min-height:44px;margin:8px 0 -10px;border-top:1px solid var(--line);color:var(--paper);font-size:14px;font-weight:600;text-decoration:none}
-.ep-box .read:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+/* Detail sheet: listen / read as two equal main buttons (listen alone fills the row), the rest smaller below */
+.acts2,.acts3{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
+.acts3{gap:8px}
+.acts2 .btn,.acts3 .btn{justify-content:center;white-space:nowrap}
+.acts2 .btn{min-height:52px;font-size:16px}
+.acts3 .btn{min-height:44px;padding:0 6px;font-size:13px;font-weight:500}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:11px 16px;font:600 14px var(--body);cursor:pointer;text-decoration:none}
 .btn.sp{background:var(--spotify);color:#0b0b0b}

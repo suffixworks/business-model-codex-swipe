@@ -201,11 +201,12 @@ function openEp(e){
   const playing = player.ep && !player.isPaused; // the summary opens in a new tab then, so the episode keeps playing
   openSheet(`<div class="lbl">EP.${e.n}</div>
    <p class="sq">${e.q.map(p => `<span>${p.map(esc).join(" ")}</span>`).join("")}</p>
-   <div class="ep-box"><p>${esc(e.hook)}</p><b>${esc(e.co)}</b>${e.sum ? `<a class="read" data-read="${e.n}" href="ep/${e.n}/"${playing ? ' target="_blank" rel="noopener"' : ""}>อ่านสรุปตอนนี้ →</a>` : ""}</div>
-   <div class="btns"><button class="btn sp" data-play="${e.n}">▶ ฟังเลย</button>
-   <button class="btn ghost" data-save="${e.n}" ${isSaved ? "disabled" : ""}>${isSaved ? "เก็บไว้แล้ว" : "เก็บไว้ฟัง"}</button>
-   <button class="btn ghost" data-share="${e.n}">แชร์คำถามนี้</button></div>
-   <p class="note"><a class="btn ghost" href="${spotifyUrl(e)}" target="_blank" rel="noopener">เปิดในแอป Spotify</a></p>`, "ep");
+   <div class="ep-box"><p>${esc(e.hook)}</p><b>${esc(e.co)}</b></div>
+   <div class="acts2"><button class="btn sp" data-play="${e.n}">▶ ฟังเลย</button>${e.sum ? `
+   <a class="btn light" data-read="${e.n}" href="ep/${e.n}/"${playing ? ' target="_blank" rel="noopener"' : ""}>อ่านสรุป</a>` : ""}</div>
+   <div class="acts3"><button class="btn ghost" data-save="${e.n}" ${isSaved ? "disabled" : ""}>${isSaved ? "เก็บไว้แล้ว" : "เก็บไว้ฟัง"}</button>
+   <button class="btn ghost" data-share="${e.n}" aria-label="แชร์คำถามนี้">แชร์</button>
+   <a class="btn ghost" href="${spotifyUrl(e)}" target="_blank" rel="noopener">เปิด Spotify</a></div>`, "ep");
 }
 function openSaved(){
   const items = saved.map(byN).filter(Boolean);
