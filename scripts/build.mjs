@@ -2,7 +2,7 @@
 //   episodes.js, config.js, ep/<n>/index.html (question pages with per-question OG meta), sitemap.xml, robots.txt,
 //   og/<n>.png + og/default.png (rendered with local Google Chrome), sw.js, index.html OG URLs.
 // Usage: node scripts/build.mjs [--og-all]   (--og-all re-renders every OG image)
-import { readFile, writeFile, mkdir, rm, access } from "node:fs/promises";
+import { readFile, writeFile, mkdir, rm, access, readdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
@@ -25,6 +25,15 @@ const skipped = all.filter(e => !eps.includes(e));
 const articles = {}; // n -> articles/<n>.json, for episodes that have one
 for (const e of eps) { const f = join(ROOT, "articles", e.n + ".json"); if (await access(f).then(() => true, () => false)) articles[e.n] = JSON.parse(await readFile(f, "utf8")); }
 
+// types/<slug>.json = one industry page; pages/business-model.json = the main explainer. Both optional.
+const types = [];
+for (const f of (await readdir(join(ROOT, "types")).catch(() => [])).filter(f => f.endsWith(".json")).sort())
+  types.push({ slug: f.slice(0, -5), ...JSON.parse(await readFile(join(ROOT, "types", f), "utf8")) });
+const ORDER = ["restaurant", "retail", "healthcare", "food-beverage", "finance", "platform", "manufacturing"];
+types.sort((a, b) => ORDER.indexOf(a.slug) - ORDER.indexOf(b.slug));
+const typeOf = n => types.find(t => t.compare.some(c => c.n === n));
+const pillar = await readFile(join(ROOT, "pages/business-model.json"), "utf8").then(JSON.parse, () => null);
+
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const hash = s => createHash("sha1").update(s).digest("hex").slice(0, 10);
 const exists = p => access(p).then(() => true, () => false);
@@ -35,10 +44,11 @@ const showUrl = "https://open.spotify.com/show/" + config.showId;
 const series = { "@type": "PodcastSeries", name: "Business Model Codex", url: `${site}/` };
 
 // ---------- data + config for the app ----------
-await writeFile(join(PUB, "episodes.js"), "window.EP=" + JSON.stringify(eps.map(({ n, id, q, hook, co }) => ({ n, id, q, hook, co, ...(articles[n] && { sum: 1 }) }))) + ";\n");
+await writeFile(join(PUB, "episodes.js"), "window.EP=" + JSON.stringify(eps.map(({ n, id, q, hook, co }) => ({ n, id, q, hook, co, ...(articles[n] && { sum: 1 }), ...(typeOf(n) && { t: typeOf(n).slug }) }))) + ";\n");
 await writeFile(join(PUB, "config.js"), "window.CONFIG=" + JSON.stringify({
   ga4: config.ga4 || "",
   showUrl: "https://open.spotify.com/show/" + config.showId,
+  types: Object.fromEntries(types.map(t => [t.slug, t.name])),
 }) + ";\n");
 
 // ---------- index.html: OG tags need absolute URLs ----------
@@ -71,13 +81,14 @@ const searchName = e => KNOWN_AS[e.n] || shortCo(e.co);
 // Article from articles/<n>.json. Written to stay true for years: shares instead of yearly figures, the year only in the source note, dates only in JSON-LD. A future ad unit belongs between two sections, never next to the player or the links.
 const paras = a => (a || []).map(t => `<p>${esc(t)}</p>`).join("\n");
 const cells = (r, tag) => `<tr>${r.map(c => `<${tag}>${esc(c)}</${tag}>`).join("")}</tr>`;
+const sectionsHtml = sections => sections.map(s => [`<h2>${esc(s.h)}</h2>`, paras(s.p),
+  s.table && `<div class="tbl"><table><thead>${cells(s.table.head, "th")}</thead><tbody>${s.table.rows.map(r => cells(r, "td")).join("")}</tbody></table></div>`,
+  s.list && `<ul>${s.list.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`, paras(s.after)].filter(Boolean).join("\n")).join("\n");
 const articleHtml = (e, a) => `<article class="story">
 <h1>${esc(a.title)}</h1>
 <p class="by">โดย <a href="https://suffix.works" target="_blank" rel="noopener">SUFFIX</a></p>
 <p class="lead">${esc(a.lead)}</p>
-${a.sections.map(s => [`<h2>${esc(s.h)}</h2>`, paras(s.p),
-  s.table && `<div class="tbl"><table><thead>${cells(s.table.head, "th")}</thead><tbody>${s.table.rows.map(r => cells(r, "td")).join("")}</tbody></table></div>`,
-  s.list && `<ul>${s.list.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`, paras(s.after)].filter(Boolean).join("\n")).join("\n")}
+${sectionsHtml(a.sections)}
 ${a.sources?.length ? `<p class="src">ที่มา: ${a.sources.map(s => `<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>`).join(", ")} และ Business Model Codex EP.${e.n}${a.sourceNote ? `<br>${esc(a.sourceNote)}` : ""}</p>` : ""}
 </article>
 ${a.related?.length ? `<nav class="rel" aria-label="โมเดลธุรกิจที่เกี่ยวข้อง"><h2>โมเดลธุรกิจที่เกี่ยวข้อง</h2>${a.related.map(n => eps.find(x => x.n === n)).filter(Boolean).map(x => `<a href="../${x.n}/"><b>${esc(searchName(x))}</b><span>${esc(x.hook)}</span></a>`).join("")}</nav>` : ""}`;
@@ -145,7 +156,8 @@ ${art ? "" : `<h1 class="name">โมเดลธุรกิจ ${esc(searchNam
 ${art ? "" : swipe + "\n"}<a class="btn ghost" href="https://open.spotify.com/episode/${e.id}" target="_blank" rel="noopener">เปิดในแอป Spotify</a>
 <button class="btn ghost" id="share" type="button">แชร์คำถามนี้</button>
 </div>
-${art ? `${articleHtml(e, art)}
+${typeOf(e.n) ? `<a class="more" href="../../type/${typeOf(e.n).slug}/">ดูโมเดลธุรกิจ${esc(typeOf(e.n).name)}ทั้งหมด →</a>
+` : ""}${art ? `${articleHtml(e, art)}
 ${swipe}
 ` : ""}<nav class="pn" aria-label="คำถามอื่น">${prev ? `<a class="prev" href="../${prev.n}/"><small>← EP.${prev.n}</small><span>${esc(firstLine(prev))}</span></a>` : "<span></span>"}${next ? `<a class="next" href="../${next.n}/"><small>EP.${next.n} →</small><span>${esc(firstLine(next))}</span></a>` : ""}</nav>
 </main>
@@ -168,6 +180,88 @@ document.getElementById("share").onclick = async function(){
   await mkdir(join(PUB, "ep", String(e.n)), { recursive: true });
   await writeFile(join(PUB, "ep", String(e.n), "index.html"), html);
 }
+
+// ---------- /type/, /type/<slug>/ and /business-model/ ----------
+// base is the relative path back to the site root
+const pageShell = ({ path, title, desc, base, crumbs, ld, body }) => `<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${site}/${path}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Business Model Codex">
+<meta property="og:locale" content="th_TH">
+<meta property="og:url" content="${site}/${path}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:image" content="${site}/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c100b">
+<link rel="icon" href="${base}favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="${base}icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="${base}ep.css">
+${ldJson({ "@context": "https://schema.org", "@graph": [ld, { "@type": "BreadcrumbList", itemListElement: [["หน้าแรก", ""], ...crumbs].map(([name, p], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${site}/${p}` })) }] })}
+</head>
+<body>
+<div class="page">
+<header class="top"><a href="${base}" aria-label="Business Model Codex"><img class="logo" src="${base}img/wordmark.svg" alt="business model codex" width="1109" height="76"></a></header>
+<nav class="crumb" aria-label="เส้นทาง"><a href="${base}">หน้าแรก</a>${crumbs.map(([name, p], i) => `<span aria-hidden="true">›</span>${i < crumbs.length - 1 ? `<a href="${base}${p}">${esc(name)}</a>` : `<span>${esc(name)}</span>`}`).join("")}</nav>
+<main>
+${body}
+<a class="btn main" href="${base}">ปัดการ์ดคำถาม</a>
+</main>
+<footer class="credit">Made by <a href="https://suffix.works" target="_blank" rel="noopener"><img src="${base}img/suffix.svg" alt="SUFFIX" width="320" height="63"></a></footer>
+</div>
+<script src="${base}config.js"></script>
+<script src="${base}consent.js"></script>
+</body>
+</html>
+`;
+const writePage = async (path, opts) => { await mkdir(join(PUB, path), { recursive: true }); await writeFile(join(PUB, path, "index.html"), pageShell({ path, ...opts })); };
+const typeLinks = base => `<nav class="rel all" aria-label="ประเภทธุรกิจ">${types.map(t => `<a href="${base}${t.slug}/"><b>โมเดลธุรกิจ${esc(t.name)}</b><span>${esc(t.description)}</span></a>`).join("\n")}</nav>`;
+
+await rm(join(PUB, "type"), { recursive: true, force: true });
+await rm(join(PUB, "business-model"), { recursive: true, force: true });
+if (types.length) {
+  const title = "โมเดลธุรกิจแยกตามประเภทธุรกิจ", desc = "เลือกประเภทธุรกิจที่สนใจ แล้วดูว่าบริษัทจริงในกลุ่มนั้นหาเงินจากอะไร และได้เปรียบตรงไหน";
+  await writePage("type/", { title, desc, base: "../", crumbs: [["ประเภทธุรกิจ", "type/"]],
+    ld: { "@type": "CollectionPage", url: `${site}/type/`, name: title, description: desc, inLanguage: "th" },
+    body: `<h1 class="name">${esc(title)}</h1>\n<p class="intro">${esc(desc)}</p>\n${typeLinks("")}` });
+}
+for (const t of types) {
+  const rows = t.compare.map(c => ({ ...c, e: eps.find(e => e.n === c.n) })).filter(c => c.e);
+  await writePage(`type/${t.slug}/`, { title: t.title, desc: t.description, base: "../../", crumbs: [["ประเภทธุรกิจ", "type/"], [t.name, `type/${t.slug}/`]],
+    ld: { "@type": "CollectionPage", url: `${site}/type/${t.slug}/`, name: t.title, description: t.description, inLanguage: "th",
+      mainEntity: { "@type": "ItemList", itemListElement: rows.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: searchName(c.e), url: `${site}/ep/${c.n}/` })) } },
+    body: `<article class="story">
+<h1>${esc(t.title)}</h1>
+<p class="lead">${esc(t.lead)}</p>
+${sectionsHtml(t.sections)}
+<h2>เทียบโมเดลธุรกิจ${esc(t.name)}จากบริษัทจริง</h2>
+<div class="cmp">${rows.map(c => `<section><h3><a href="../../ep/${c.n}/">${esc(searchName(c.e))} <small>EP.${c.n}</small></a></h3><dl><dt>ใครจ่าย</dt><dd>${esc(c.payer)}</dd><dt>จ่ายค่าอะไร</dt><dd>${esc(c.pays)}</dd><dt>ได้เปรียบตรงไหน</dt><dd>${esc(c.edge)}</dd></dl></section>`).join("\n")}</div>
+<a class="btn ghost" href="../../?type=${t.slug}">ปัดเฉพาะคำถามกลุ่มนี้</a>
+<h2>คำถามที่ควรถามธุรกิจของคุณ</h2>
+<ul>${t.questions.map(q => `<li>${esc(q)}</li>`).join("")}</ul>
+</article>` });
+}
+if (pillar) {
+  await writePage("business-model/", { title: pillar.title, desc: pillar.description, base: "../", crumbs: [["Business Model คืออะไร", "business-model/"]],
+    ld: { "@type": "Article", headline: pillar.title, description: pillar.description, url: `${site}/business-model/`, inLanguage: "th", image: `${site}/og/default.png`,
+      author: { "@type": "Organization", name: "SUFFIX", url: "https://suffix.works" } },
+    // "EP.12" written in the text becomes a link to that episode
+    body: `<article class="story">
+<h1>${esc(pillar.title)}</h1>
+<p class="lead">${esc(pillar.lead)}</p>
+${sectionsHtml(pillar.sections).replace(/EP\.(\d+)/g, (m, n) => eps.some(e => e.n === +n) ? `<a href="../ep/${n}/">${m}</a>` : m)}
+</article>${types.length ? `\n<nav class="rel"><h2>ดูตามประเภทธุรกิจ</h2></nav>\n${typeLinks("../type/")}` : ""}` });
+}
+const extraPaths = [...(pillar ? ["business-model/"] : []), ...(types.length ? ["type/", ...types.map(t => `type/${t.slug}/`)] : [])];
 
 // ---------- /ep/ : every episode as a plain HTML link, so search engines can walk from the home page to each one ----------
 const listTitle = "สารบัญโมเดลธุรกิจ: ตัวอย่างจากบริษัทจริงทุกตอน";
@@ -205,7 +299,7 @@ ${ldJson({ "@context": "https://schema.org", "@type": "CollectionPage", url: `${
 <main>
 <h1 class="name">สารบัญโมเดลธุรกิจ</h1>
 <p class="intro">${esc(listDesc)}</p>
-<nav class="rel all" aria-label="ทุกตอน">${eps.map(e => `<a href="${e.n}/"><b>โมเดลธุรกิจ ${esc(searchName(e))}</b><span>EP.${e.n} · ${esc(e.hook)}</span></a>`).join("\n")}</nav>
+${types.length ? `<a class="more" href="../type/">ดูแยกตามประเภทธุรกิจ →</a>\n` : ""}${pillar ? `<a class="more" href="../business-model/">Business Model คืออะไร →</a>\n` : ""}<nav class="rel all" aria-label="ทุกตอน">${eps.map(e => `<a href="${e.n}/"><b>โมเดลธุรกิจ ${esc(searchName(e))}</b><span>EP.${e.n} · ${esc(e.hook)}</span></a>`).join("\n")}</nav>
 <a class="btn main" href="../">ปัดการ์ดคำถาม</a>
 </main>
 <footer class="credit">Made by <a href="https://suffix.works" target="_blank" rel="noopener"><img src="../img/suffix.svg" alt="SUFFIX" width="320" height="63"></a></footer>
@@ -221,7 +315,7 @@ await writeFile(join(PUB, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>${site}/</loc></url>
 <url><loc>${site}/ep/</loc></url>
-${eps.map(e => `<url><loc>${site}/ep/${e.n}/</loc>${articles[e.n] ? `<lastmod>${articles[e.n].updated}</lastmod>` : ""}</url>`).join("\n")}
+${extraPaths.map(p => `<url><loc>${site}/${p}</loc></url>\n`).join("")}${eps.map(e => `<url><loc>${site}/ep/${e.n}/</loc>${articles[e.n] ? `<lastmod>${articles[e.n].updated}</lastmod>` : ""}</url>`).join("\n")}
 </urlset>
 `);
 await writeFile(join(PUB, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);

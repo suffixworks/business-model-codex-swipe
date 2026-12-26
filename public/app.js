@@ -10,6 +10,8 @@ const shareUrl = e => new URL("ep/" + e.n + "/", document.baseURI).href;
 const byN = n => EP.find(e => e.n === n);
 const deck = $("deck");
 let pile = [], saved = [], seen = [], lastN = 0;
+/* ?type=<slug> (from a /type/ page) limits the deck to one industry. The saved list still covers everything */
+const TYPE = (s => (CONFIG.types || {})[s] ? s : "")(new URLSearchParams(location.search).get("type"));
 
 /* ---------- Analytics (GA4). consent.js loads GA only after the visitor agrees; until then events are dropped ---------- */
 function track(name, e, extra){
@@ -22,8 +24,9 @@ function track(name, e, extra){
 try { saved = JSON.parse(localStorage.getItem("bmc-saved") || "[]").filter(n => byN(n)); } catch (_) { saved = []; }
 const persist = () => { try { localStorage.setItem("bmc-saved", JSON.stringify(saved)); } catch (_) {} };
 /* Cards already swiped this round, kept across visits so a returning visitor (and every new episode) starts with what they haven't seen */
-try { seen = JSON.parse(localStorage.getItem("bmc-seen") || "[]").filter(n => byN(n)); } catch (_) { seen = []; }
-const persistSeen = () => { try { localStorage.setItem("bmc-seen", JSON.stringify(seen)); } catch (_) {} };
+/* A filtered deck keeps its own round in memory, so it starts with the whole group and leaves the main round untouched */
+if (!TYPE) try { seen = JSON.parse(localStorage.getItem("bmc-seen") || "[]").filter(n => byN(n)); } catch (_) { seen = []; }
+const persistSeen = () => { if (TYPE) return; try { localStorage.setItem("bmc-seen", JSON.stringify(seen)); } catch (_) {} };
 
 /* ---------- Deck ---------- */
 function hashEp(){ const m = /^#ep-(\d+)$/.exec(location.hash); return m ? byN(+m[1]) : null; }
@@ -31,7 +34,7 @@ function hashEp(){ const m = /^#ep-(\d+)$/.exec(location.hash); return m ? byN(+
    Only when every episode is saved does a fresh round bring the saved ones back. */
 function pool(){
   const onDeck = live().map(c => c._ep && c._ep.n);
-  const fresh = EP.filter(e => !seen.includes(e.n) && !onDeck.includes(e.n));
+  const fresh = EP.filter(e => (!TYPE || e.t === TYPE) && !seen.includes(e.n) && !onDeck.includes(e.n));
   const unsaved = fresh.filter(e => !saved.includes(e.n));
   return unsaved.length || seen.length ? unsaved : fresh;
 }
@@ -365,4 +368,5 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
 
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 
+if (TYPE) { $("filter").textContent = "เฉพาะ" + CONFIG.types[TYPE] + " · ดูทั้งหมด ✕"; $("filter").hidden = false; }
 renderCount(); fill(hashEp());

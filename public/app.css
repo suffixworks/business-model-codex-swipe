@@ -22,6 +22,9 @@ body{background:var(--ink);color:var(--paper);font-family:var(--body);-webkit-fo
 .sbtn{font:500 13px var(--body);color:var(--paper);background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap}
 .sbtn b{color:var(--brand);font-weight:600;margin-left:4px;font-variant-numeric:tabular-nums}
 
+.filter{align-self:center;color:var(--paper);font-size:12px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.filter[hidden]{display:none}
+
 .deck{position:relative;flex:1;min-height:0}
 .card{position:absolute;inset:0;border-radius:22px;background:var(--brand);padding:22px 22px 20px;display:flex;flex-direction:column;
   box-shadow:0 16px 36px rgba(0,0,0,.4);touch-action:none;will-change:transform;cursor:grab;overflow:hidden}

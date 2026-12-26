@@ -29,6 +29,13 @@ main{display:flex;flex-direction:column;gap:14px;flex:1}
 .name{margin:0;font-size:24px;font-weight:600;line-height:1.4;text-wrap:balance}
 .intro{margin:0;font-size:15px;line-height:1.7;color:var(--muted)}
 .all a:first-child{border-top:1px solid var(--line)}
+.more{color:var(--paper);font-size:14px;font-weight:600;text-underline-offset:3px}
+.cmp section{border-top:1px solid var(--line);padding:14px 0 6px}
+.cmp h3{margin:0 0 8px;font-size:16px}
+.cmp h3 small{font-weight:500;color:var(--muted);font-size:12px}
+.cmp dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;line-height:1.6}
+.cmp dt{color:var(--muted)}
+.cmp dd{margin:0}
 /* Article */
 .story{padding:18px 0 4px;color:rgba(255,247,241,.88);font-size:17px;line-height:1.8}
 .story h1{margin:0 0 10px;color:var(--paper);font-size:26px;font-weight:600;line-height:1.4;text-wrap:balance}

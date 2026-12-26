@@ -1,1 +1,1 @@
-window.CONFIG={"ga4":"G-R30B4E9TF2","showUrl":"https://open.spotify.com/show/72769c7eiWc88azlyoMtLQ"};
+window.CONFIG={"ga4":"G-R30B4E9TF2","showUrl":"https://open.spotify.com/show/72769c7eiWc88azlyoMtLQ","types":{"restaurant":"ร้านอาหาร","retail":"ค้าปลีก","healthcare":"สุขภาพและการแพทย์","food-beverage":"อาหารและเครื่องดื่ม","finance":"การเงินและประกัน","platform":"แพลตฟอร์ม","manufacturing":"โรงงานและ B2B"}};
