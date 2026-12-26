@@ -168,7 +168,7 @@ ${swipe}
 ` : ""}${!art && peersOf(e.n).length ? `<nav class="rel" aria-label="บริษัทในกลุ่มเดียวกัน"><h2>โมเดลธุรกิจ${esc(typeOf(e.n).name)}อื่นๆ</h2>${peersOf(e.n).map(n => eps.find(x => x.n === n)).filter(Boolean).map(x => `<a href="../${x.n}/"><b>${esc(searchName(x))}</b><span>${esc(x.hook)}</span></a>`).join("")}</nav>
 ` : ""}<nav class="pn" aria-label="คำถามอื่น">${prev ? `<a class="prev" href="../${prev.n}/"><small>← EP.${prev.n}</small><span>${esc(firstLine(prev))}</span></a>` : "<span></span>"}${next ? `<a class="next" href="../${next.n}/"><small>EP.${next.n} →</small><span>${esc(firstLine(next))}</span></a>` : ""}</nav>
 </main>
-<footer class="credit">Made by <a href="https://suffix.works" target="_blank" rel="noopener"><img src="../../img/suffix.svg" alt="SUFFIX" width="320" height="63"></a></footer>
+<footer class="credit"><a class="toc" href="../../privacy/">นโยบายความเป็นส่วนตัว</a> · Made by <a href="https://suffix.works" target="_blank" rel="noopener"><img src="../../img/suffix.svg" alt="SUFFIX" width="320" height="63"></a></footer>
 </div>
 <script>
 document.getElementById("share").onclick = async function(){
@@ -224,7 +224,7 @@ ${ldJson({ "@context": "https://schema.org", "@graph": [ld, { "@type": "Breadcru
 ${body}
 <a class="btn main" href="${base}">ปัดการ์ดคำถาม</a>
 </main>
-<footer class="credit">Made by <a href="https://suffix.works" target="_blank" rel="noopener"><img src="${base}img/suffix.svg" alt="SUFFIX" width="320" height="63"></a></footer>
+<footer class="credit"><a class="toc" href="${base}privacy/">นโยบายความเป็นส่วนตัว</a> · Made by <a href="https://suffix.works" target="_blank" rel="noopener"><img src="${base}img/suffix.svg" alt="SUFFIX" width="320" height="63"></a></footer>
 </div>
 <script src="${base}config.js"></script>
 <script src="${base}consent.js"></script>
@@ -269,7 +269,21 @@ if (pillar) {
 ${sectionsHtml(pillar.sections).replace(/EP\.(\d+)/g, (m, n) => eps.some(e => e.n === +n) ? `<a href="../ep/${n}/">${m}</a>` : m)}
 </article>${types.length ? `\n<nav class="rel"><h2>ดูตามประเภทธุรกิจ</h2></nav>\n${typeLinks("../type/")}` : ""}` });
 }
-const extraPaths = [...(pillar ? ["business-model/"] : []), ...(types.length ? ["type/", ...types.map(t => `type/${t.slug}/`)] : [])];
+// ---------- /privacy/ ----------
+const privacy = JSON.parse(await readFile(join(ROOT, "pages/privacy.json"), "utf8"));
+// URLs written in the text become links
+const linkUrls = h => h.replace(/https:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u.replace("https://", "")}</a>`);
+await writePage("privacy/", { title: privacy.title, desc: privacy.description, base: "../", crumbs: [["นโยบายความเป็นส่วนตัว", "privacy/"]],
+  ld: { "@type": "WebPage", url: `${site}/privacy/`, name: privacy.title, description: privacy.description, inLanguage: "th" },
+  body: `<article class="story">
+<h1>${esc(privacy.h1)}</h1>
+<p class="by">อัปเดต ${esc(privacy.updated)}</p>
+<p class="lead">${esc(privacy.lead)}</p>
+${linkUrls(sectionsHtml(privacy.sections))}
+<button class="btn ghost" type="button" data-ck-reset>เปลี่ยนการตั้งค่าคุกกี้</button>
+</article>` });
+
+const extraPaths = ["privacy/", ...(pillar ? ["business-model/"] : []), ...(types.length ? ["type/", ...types.map(t => `type/${t.slug}/`)] : [])];
 
 // ---------- /ep/ : every episode as a plain HTML link, so search engines can walk from the home page to each one ----------
 const listTitle = "สารบัญโมเดลธุรกิจ: ตัวอย่างจากบริษัทจริงทุกตอน";
@@ -311,7 +325,7 @@ ${ldJson({ "@context": "https://schema.org", "@type": "CollectionPage", url: `${
 ${types.length ? `<a class="more" href="../type/">ดูแยกตามประเภทธุรกิจ →</a>\n` : ""}${pillar ? `<a class="more" href="../business-model/">Business Model คืออะไร →</a>\n` : ""}<nav class="rel all" aria-label="ทุกตอน">${eps.map(e => `<a href="${e.n}/"><b>โมเดลธุรกิจ ${esc(searchName(e))}</b><span>EP.${e.n} · ${esc(e.hook)}</span></a>`).join("\n")}</nav>
 <a class="btn main" href="../">ปัดการ์ดคำถาม</a>
 </main>
-<footer class="credit">Made by <a href="https://suffix.works" target="_blank" rel="noopener"><img src="../img/suffix.svg" alt="SUFFIX" width="320" height="63"></a></footer>
+<footer class="credit"><a class="toc" href="../privacy/">นโยบายความเป็นส่วนตัว</a> · Made by <a href="https://suffix.works" target="_blank" rel="noopener"><img src="../img/suffix.svg" alt="SUFFIX" width="320" height="63"></a></footer>
 </div>
 <script src="../config.js"></script>
 <script src="../consent.js"></script>
