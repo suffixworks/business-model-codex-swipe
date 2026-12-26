@@ -203,7 +203,7 @@ function openEp(e){
    <p class="sq">${e.q.map(p => `<span>${p.map(esc).join(" ")}</span>`).join("")}</p>
    <div class="ep-box"><p>${esc(e.hook)}</p><b>${esc(e.co)}</b></div>
    <div class="acts2"><button class="btn sp" data-play="${e.n}">▶ ฟังเลย</button>${e.sum ? `
-   <a class="btn light" data-read="${e.n}" href="ep/${e.n}/"${playing ? ' target="_blank" rel="noopener"' : ""}>อ่านสรุป</a>` : ""}</div>
+   <a class="btn light" data-read="${e.n}" href="ep/${e.n}/"${playing ? ' target="_blank" rel="noopener"' : ""}>อ่านบทความ</a>` : ""}</div>
    <div class="acts3"><button class="btn ghost" data-save="${e.n}" ${isSaved ? "disabled" : ""}>${isSaved ? "เก็บไว้แล้ว" : "เก็บไว้ฟัง"}</button>
    <button class="btn ghost" data-share="${e.n}" aria-label="แชร์คำถามนี้">แชร์</button>
    <a class="btn ghost" href="${spotifyUrl(e)}" target="_blank" rel="noopener">เปิด Spotify</a></div>`, "ep");

@@ -5,11 +5,13 @@
 เป็น static site ล้วน ทุกอย่างที่ deploy อยู่ใน `public/` และ commit ไว้แล้ว โฮสต์ไม่ต้องรัน build
 
 ## โครงสร้าง
-- `episodes.json` ข้อมูลหลักของทุกตอน (n, id, q, hook, co) แก้ที่ไฟล์นี้ที่เดียว ใส่ `summary` เพิ่มได้ (`[{ "h": "หัวข้อ", "p": ["ย่อหน้า"] }]`) หน้า /ep ของตอนนั้นจะเป็นแบบมีสรุป
+- `episodes.json` ข้อมูลหลักของทุกตอน (n, id, q, hook, co) แก้ที่ไฟล์นี้ที่เดียว
+- `articles/<n>.json` บทความของตอนนั้น (title, description, lead, sections, sources, related) ถ้ามีไฟล์นี้ หน้า /ep จะเป็นแบบบทความ ถ้าไม่มีจะเป็นหน้าสั้น
 - `site.config.json` URL ของเว็บ (`siteUrl`), GA4 Measurement ID (`ga4`, ตอนนี้คือ G-R30B4E9TF2), Spotify show ID
 - `public/consent.js` แถบแจ้งคุกกี้ GA จะโหลดก็ต่อเมื่อผู้ใช้กด "ตกลง" (เก็บค่าที่เลือกไว้ใน localStorage `bmc-consent`) ใช้ทั้งในแอปและหน้า /ep/
 - `public/` ไฟล์เว็บ: `index.html`, `app.js`, `app.css`, manifest, icons
 - `public/ep/<n>/` หน้าสำหรับแชร์ มี OG meta ของคำถามนั้น แล้วพาไปที่ `/#ep-<n>` (สร้างโดย build)
+- `public/ep/` หน้าสารบัญลิงก์ไปทุกตอน (สร้างโดย build) หน้าแรกลิงก์มาจาก footer
 - `public/og/<n>.png` ภาพ OG ของแต่ละคำถาม (สร้างโดย build)
 - `scripts/build.mjs` สร้าง episodes.js, config.js, หน้า /ep, ภาพ OG, sw.js
 - `scripts/sync-episodes.mjs` ดึงตอนใหม่จาก Spotify

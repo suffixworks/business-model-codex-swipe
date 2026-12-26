@@ -61,6 +61,7 @@ body{background:var(--ink);color:var(--paper);font-family:var(--body);-webkit-fo
 .credit{text-align:center;font-size:11px;line-height:1.2;color:var(--muted);margin-top:-4px;letter-spacing:.02em}
 .credit a{display:inline-block;vertical-align:baseline;text-decoration:none;margin-left:2px}
 .credit img{height:8.5px;width:auto;display:block}
+.credit a.toc{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .credit a:focus-visible{outline:2px solid var(--paper);outline-offset:2px}
 
 /* Mini player (compact 80px embed so the cards keep their size): the single Spotify embed lives here for the whole session. Collapsed it keeps its size off-screen so the iframe stays loaded */

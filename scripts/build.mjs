@@ -22,6 +22,8 @@ const site = config.siteUrl.replace(/\/+$/, "");
 const all = JSON.parse(await readFile(join(ROOT, "episodes.json"), "utf8"));
 const eps = all.filter(e => e.id && Array.isArray(e.q) && e.q.length).sort((a, b) => a.n - b.n);
 const skipped = all.filter(e => !eps.includes(e));
+const articles = {}; // n -> articles/<n>.json, for episodes that have one
+for (const e of eps) { const f = join(ROOT, "articles", e.n + ".json"); if (await access(f).then(() => true, () => false)) articles[e.n] = JSON.parse(await readFile(f, "utf8")); }
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const hash = s => createHash("sha1").update(s).digest("hex").slice(0, 10);
@@ -33,7 +35,7 @@ const showUrl = "https://open.spotify.com/show/" + config.showId;
 const series = { "@type": "PodcastSeries", name: "Business Model Codex", url: `${site}/` };
 
 // ---------- data + config for the app ----------
-await writeFile(join(PUB, "episodes.js"), "window.EP=" + JSON.stringify(eps.map(({ n, id, q, hook, co, summary }) => ({ n, id, q, hook, co, ...(summary?.length && { sum: 1 }) }))) + ";\n");
+await writeFile(join(PUB, "episodes.js"), "window.EP=" + JSON.stringify(eps.map(({ n, id, q, hook, co }) => ({ n, id, q, hook, co, ...(articles[n] && { sum: 1 }) }))) + ";\n");
 await writeFile(join(PUB, "config.js"), "window.CONFIG=" + JSON.stringify({
   ga4: config.ga4 || "",
   showUrl: "https://open.spotify.com/show/" + config.showId,
@@ -60,22 +62,39 @@ await writeFile(join(PUB, "index.html"), index);
 // ---------- question pages: /ep/<n>/ is a real page (question, hook, company, Spotify player) that search engines can index ----------
 await rm(join(PUB, "ep"), { recursive: true, force: true });
 const firstLine = e => e.q[0].join(" ");
-// Optional write-up from the episode script: "summary": [{ "h": "heading", "p": ["paragraph", ...] }, ...]
-// Episodes without one keep the short page. A future ad unit belongs between two sections, never next to the player or the links.
-const story = e => `<section class="story">
-${e.summary.map(s => `<h2>${esc(s.h)}</h2>\n${s.p.map(t => `<p>${esc(t)}</p>`).join("\n")}`).join("\n")}
-</section>`;
+// Company name without the legal ending, the way people type it into a search box
+const shortCo = s => { let p; do { p = s; s = s.replace(/[\s,.]+(inc|corp|corporation|co|ltd|limited)\.?$/i, ""); } while (s !== p); return s; };
+// Better-known names for search titles; the card keeps the legal name
+const KNOWN_AS = { 3: "DMart (Avenue Supermarts)", 5: "Celsius", 15: "IFF (International Flavors & Fragrances)", 25: "Sanrio", 26: "Black Rifle Coffee (BRC)",
+  27: "Sushiro (Food & Life Companies)", 34: "US Foods", 37: "Pro Medicus", 47: "SF Express (SF Holding)", 56: "CATL" };
+const searchName = e => KNOWN_AS[e.n] || shortCo(e.co);
+// Article from articles/<n>.json. Written to stay true for years: shares instead of yearly figures, the year only in the source note, dates only in JSON-LD. A future ad unit belongs between two sections, never next to the player or the links.
+const paras = a => (a || []).map(t => `<p>${esc(t)}</p>`).join("\n");
+const cells = (r, tag) => `<tr>${r.map(c => `<${tag}>${esc(c)}</${tag}>`).join("")}</tr>`;
+const articleHtml = (e, a) => `<article class="story">
+<h1>${esc(a.title)}</h1>
+<p class="by">โดย <a href="https://suffix.works" target="_blank" rel="noopener">SUFFIX</a></p>
+<p class="lead">${esc(a.lead)}</p>
+${a.sections.map(s => [`<h2>${esc(s.h)}</h2>`, paras(s.p),
+  s.table && `<div class="tbl"><table><thead>${cells(s.table.head, "th")}</thead><tbody>${s.table.rows.map(r => cells(r, "td")).join("")}</tbody></table></div>`,
+  s.list && `<ul>${s.list.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`, paras(s.after)].filter(Boolean).join("\n")).join("\n")}
+${a.sources?.length ? `<p class="src">ที่มา: ${a.sources.map(s => `<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>`).join(", ")} และ Business Model Codex EP.${e.n}${a.sourceNote ? `<br>${esc(a.sourceNote)}` : ""}</p>` : ""}
+</article>
+${a.related?.length ? `<nav class="rel" aria-label="โมเดลธุรกิจที่เกี่ยวข้อง"><h2>โมเดลธุรกิจที่เกี่ยวข้อง</h2>${a.related.map(n => eps.find(x => x.n === n)).filter(Boolean).map(x => `<a href="../${x.n}/"><b>${esc(searchName(x))}</b><span>${esc(x.hook)}</span></a>`).join("")}</nav>` : ""}`;
 for (const [i, e] of eps.entries()) {
   const url = `${site}/ep/${e.n}/`, title = questionText(e), desc = `EP.${e.n} ${e.co} · ${e.hook}`;
-  const prev = eps[i - 1], next = eps[i + 1], long = !!e.summary?.length;
+  const prev = eps[i - 1], next = eps[i + 1], art = articles[e.n];
+  // Search results get the company and its business model; the question stays as the share title
+  const seoTitle = art?.title || `โมเดลธุรกิจ ${searchName(e)}: ${e.hook}`;
+  const seoDesc = art?.description || `${e.hook} ฟังการวิเคราะห์โมเดลธุรกิจของ ${searchName(e)} ใน Business Model Codex EP.${e.n}`;
   const swipe = '<a class="btn main" href="../../">ปัดคำถามอื่น</a>';
   const html = `<!doctype html>
 <html lang="th">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${esc(title)} | Business Model Codex</title>
-<meta name="description" content="${esc(desc)}">
+<title>${esc(seoTitle)}</title>
+<meta name="description" content="${esc(seoDesc)}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Business Model Codex">
@@ -99,23 +118,34 @@ ${ldJson({
   "@context": "https://schema.org", "@type": "PodcastEpisode", url, name: title, episodeNumber: e.n,
   description: e.hook, inLanguage: "th", image: `${site}/og/${e.n}.png`, sameAs: [`https://open.spotify.com/episode/${e.id}`],
   about: { "@type": "Organization", name: e.co }, partOfSeries: series,
-})}
+})}${art ? "\n" + ldJson({ "@context": "https://schema.org", "@graph": [
+  { "@type": "Article", headline: art.title, description: art.description, url, mainEntityOfPage: url, inLanguage: "th",
+    image: `${site}/og/${e.n}.png`, datePublished: art.published, dateModified: art.updated,
+    author: { "@type": "Organization", name: "SUFFIX", url: "https://suffix.works" }, publisher: { "@type": "Organization", name: "SUFFIX", url: "https://suffix.works" },
+    about: { "@type": "Organization", name: e.co } },
+  { "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Business Model Codex", item: `${site}/` },
+    { "@type": "ListItem", position: 2, name: "สารบัญ", item: `${site}/ep/` },
+    { "@type": "ListItem", position: 3, name: `EP.${e.n} ${searchName(e)}`, item: url } ] },
+] }) : ""}
 </head>
 <body>
 <div class="page">
 <header class="top"><a href="../../" aria-label="Business Model Codex"><img class="logo" src="../../img/wordmark.svg" alt="business model codex" width="1109" height="76"></a></header>
+<nav class="crumb" aria-label="เส้นทาง"><a href="../../">หน้าแรก</a><span aria-hidden="true">›</span><a href="../">สารบัญ</a><span aria-hidden="true">›</span><span>EP.${e.n} ${esc(searchName(e))}</span></nav>
 <main>
-<article class="card">
+${art ? "" : `<h1 class="name">โมเดลธุรกิจ ${esc(searchName(e))}</h1>\n`}
+<${art ? "section" : "article"} class="card">
 <div class="ep">EP.${e.n}</div>
-<h1>${e.q.map(p => `<span class="p">${p.map(l => `<span class="ln">${esc(l)}</span>`).join("")}</span>`).join("")}</h1>
+<p class="q">${e.q.map(p => `<span class="p">${p.map(l => `<span class="ln">${esc(l)}</span>`).join("")}</span>`).join("")}</p>
 <div class="foot"><p>${esc(e.hook)}</p><b>${esc(e.co)}</b></div>
-</article>
+</${art ? "section" : "article"}>
 <iframe class="player" title="ฟัง EP.${e.n} บน Spotify" src="https://open.spotify.com/embed/episode/${e.id}?theme=0" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-<div class="btns${long ? " pair" : ""}">
-${long ? "" : swipe + "\n"}<a class="btn ghost" href="https://open.spotify.com/episode/${e.id}" target="_blank" rel="noopener">เปิดในแอป Spotify</a>
+<div class="btns${art ? " pair" : ""}">
+${art ? "" : swipe + "\n"}<a class="btn ghost" href="https://open.spotify.com/episode/${e.id}" target="_blank" rel="noopener">เปิดในแอป Spotify</a>
 <button class="btn ghost" id="share" type="button">แชร์คำถามนี้</button>
 </div>
-${long ? `${story(e)}
+${art ? `${articleHtml(e, art)}
 ${swipe}
 ` : ""}<nav class="pn" aria-label="คำถามอื่น">${prev ? `<a class="prev" href="../${prev.n}/"><small>← EP.${prev.n}</small><span>${esc(firstLine(prev))}</span></a>` : "<span></span>"}${next ? `<a class="next" href="../${next.n}/"><small>EP.${next.n} →</small><span>${esc(firstLine(next))}</span></a>` : ""}</nav>
 </main>
@@ -139,11 +169,59 @@ document.getElementById("share").onclick = async function(){
   await writeFile(join(PUB, "ep", String(e.n), "index.html"), html);
 }
 
+// ---------- /ep/ : every episode as a plain HTML link, so search engines can walk from the home page to each one ----------
+const listTitle = "สารบัญโมเดลธุรกิจ: ตัวอย่างจากบริษัทจริงทุกตอน";
+const listDesc = "รวมโมเดลธุรกิจของบริษัทในตลาดหลักทรัพย์ต่างประเทศจาก Business Model Codex เลือกบริษัทที่สนใจ แล้วอ่านหรือฟังต่อได้";
+await writeFile(join(PUB, "ep", "index.html"), `<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(listTitle)}</title>
+<meta name="description" content="${esc(listDesc)}">
+<link rel="canonical" href="${site}/ep/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Business Model Codex">
+<meta property="og:locale" content="th_TH">
+<meta property="og:url" content="${site}/ep/">
+<meta property="og:title" content="${esc(listTitle)}">
+<meta property="og:description" content="${esc(listDesc)}">
+<meta property="og:image" content="${site}/og/default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c100b">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../ep.css">
+${ldJson({ "@context": "https://schema.org", "@type": "CollectionPage", url: `${site}/ep/`, name: listTitle, description: listDesc, inLanguage: "th",
+  mainEntity: { "@type": "ItemList", itemListElement: eps.map((e, i) => ({ "@type": "ListItem", position: i + 1, name: `โมเดลธุรกิจ ${searchName(e)}`, url: `${site}/ep/${e.n}/` })) } })}
+</head>
+<body>
+<div class="page">
+<header class="top"><a href="../" aria-label="Business Model Codex"><img class="logo" src="../img/wordmark.svg" alt="business model codex" width="1109" height="76"></a></header>
+<nav class="crumb" aria-label="เส้นทาง"><a href="../">หน้าแรก</a><span aria-hidden="true">›</span><span>สารบัญ</span></nav>
+<main>
+<h1 class="name">สารบัญโมเดลธุรกิจ</h1>
+<p class="intro">${esc(listDesc)}</p>
+<nav class="rel all" aria-label="ทุกตอน">${eps.map(e => `<a href="${e.n}/"><b>โมเดลธุรกิจ ${esc(searchName(e))}</b><span>EP.${e.n} · ${esc(e.hook)}</span></a>`).join("\n")}</nav>
+<a class="btn main" href="../">ปัดการ์ดคำถาม</a>
+</main>
+<footer class="credit">Made by <a href="https://suffix.works" target="_blank" rel="noopener"><img src="../img/suffix.svg" alt="SUFFIX" width="320" height="63"></a></footer>
+</div>
+<script src="../config.js"></script>
+<script src="../consent.js"></script>
+</body>
+</html>
+`);
+
 // ---------- sitemap.xml + robots.txt ----------
 await writeFile(join(PUB, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>${site}/</loc></url>
-${eps.map(e => `<url><loc>${site}/ep/${e.n}/</loc></url>`).join("\n")}
+<url><loc>${site}/ep/</loc></url>
+${eps.map(e => `<url><loc>${site}/ep/${e.n}/</loc>${articles[e.n] ? `<lastmod>${articles[e.n].updated}</lastmod>` : ""}</url>`).join("\n")}
 </urlset>
 `);
 await writeFile(join(PUB, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
