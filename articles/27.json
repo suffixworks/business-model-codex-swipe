@@ -2,7 +2,7 @@
  "title": "โมเดลธุรกิจ Sushiro: ร้านซูชิสายพานที่ใช้ข้อมูลบอกครัวว่าควรทำอะไร",
  "description": "Sushiro ของ Food & Life Companies ติดชิปไว้ที่จานซูชิเพื่อรู้ว่าอะไรขายดีตอนไหน มาดูว่าข้อมูล เครื่องจักร และครัวในร้านช่วยให้ขยายสาขาได้อย่างไร",
  "published": "2026-12-26",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "lead": "Food & Life Companies ทำเงินจากร้านซูชิสายพาน Sushiro เป็นหลัก ทั้งในญี่ปุ่นและต่างประเทศ บริษัทใช้ข้อมูลจากจานซูชิช่วยบอกครัวว่าควรเตรียมอะไร และใช้เครื่องจักรช่วยงานที่ทำซ้ำ จึงเปิดสาขาจำนวนมากได้โดยไม่ต้องรอเชฟที่ฝึกมาหลายปี",
  "sections": [
   {
@@ -17,7 +17,7 @@
    "p": [
     "จานแต่ละใบมี IC tag ติดอยู่ ระบบรู้ว่าเป็นซูชิหน้าอะไร ขึ้นสายพานเมื่อไร และถูกหยิบตอนไหน ข้อมูลแบบนี้สะสมปีละกว่าพันล้านรายการ",
     "เมื่อรวมกับเวลาที่ลูกค้านั่งมาแล้วและความแน่นของร้าน ระบบจะประเมินว่าอีกสักครู่คนน่าจะอยากกินอะไร แล้วบอกครัวให้ทำตามนั้น จานที่อยู่บนสายพานนานเกินกำหนดจะถูกนำออกเอง",
-    "ของสดที่ทำเกินคือเงินที่ทิ้งลงถัง บทวิเคราะห์ที่เผยแพร่โดย Harvard Business School ระบุว่าระบบนี้ช่วยลดของเสียจากราว 10% เหลือ 4% ส่วนบริษัทเองก็ใช้ AI ช่วยคาดปริมาณวัตถุดิบที่แต่ละร้านควรสั่งด้วย"
+    "ของสดที่ทำเกินคือเงินที่ทิ้งลงถัง บทวิเคราะห์ของนักศึกษา MBA ที่ Harvard Business School ระบุว่าระบบนี้ช่วยลดของเสียจากราว 10% เหลือ 4% ส่วนบริษัทเองก็ใช้ AI ช่วยคาดปริมาณวัตถุดิบที่แต่ละร้านควรสั่งด้วย"
    ]
   },
   {
@@ -80,11 +80,11 @@
    "u": "https://food-and-life.co.jp/wp-content/uploads/2026/04/FY25-Securities-Report.Full-Year-1.pdf"
   },
   {
-   "t": "Harvard Business School, Sushiro (Digit)",
+   "t": "บทวิเคราะห์นักศึกษา MBA, Harvard Business School: Sushiro (Digit)",
    "u": "https://d3.harvard.edu/platform-digit/submission/sushiro-always-bring-the-best-sushi-for-you-because-they-know-you/index.html"
   },
   {
-   "t": "Harvard Business School, Akindo Sushiro (RC TOM)",
+   "t": "บทวิเคราะห์นักศึกษา MBA, Harvard Business School: Akindo Sushiro (RC TOM)",
    "u": "https://d3.harvard.edu/platform-rctom/submission/akindo-sushiro-tasty-sushi-for-all-at-1-per-plate/"
   }
  ],

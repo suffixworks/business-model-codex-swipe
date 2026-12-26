@@ -2,7 +2,7 @@
  "title": "โมเดลธุรกิจ General Mills: จากซีเรียลมื้อเช้า สู่อาหารสัตว์เลี้ยง ด้วยความสามารถชุดเดิม",
  "description": "General Mills เจ้าของ Cheerios และ Blue Buffalo มีรายได้จากอะไรบ้าง และทำไมบริษัทอาหารคนถึงขยายไปขายอาหารสัตว์เลี้ยงได้",
  "published": "2026-12-26",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "lead": "General Mills มีรายได้จากการขายอาหารแบรนด์ดังที่คนซื้อซ้ำ เช่น ซีเรียล ขนม และแป้งทำอาหาร ผ่านร้านค้าปลีกทั่วโลก แล้วเอาความสามารถด้านแบรนด์ การผลิต และการกระจายสินค้าชุดเดียวกันไปใช้กับอาหารสัตว์เลี้ยง",
  "sections": [
   {
@@ -82,6 +82,10 @@
   {
    "t": "General Mills, ประกาศซื้อ Blue Buffalo (SEC)",
    "u": "https://www.sec.gov/Archives/edgar/data/0000040704/000119312518055002/d448662dex991.htm"
+  },
+  {
+   "t": "ความเห็นนักวิเคราะห์ต่อราคาซื้อ Blue Buffalo (Yahoo Finance)",
+   "u": "https://uk.finance.yahoo.com/news/general-mills-buy-pet-food-110836514.html"
   }
  ],
  "related": [

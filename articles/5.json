@@ -2,7 +2,7 @@
  "title": "โมเดลธุรกิจ Celsius: เครื่องดื่มชูกำลังที่ขายภาพของคนดื่ม",
  "description": "Celsius จ้างคนอื่นผลิตเป็นส่วนใหญ่ ให้ PepsiCo กระจายสินค้า แล้วทุ่มกับแบรนด์ มาดูว่าการเปลี่ยนจากเครื่องดื่มลดน้ำหนักเป็น lifestyle brand ได้ผลอย่างไร",
  "published": "2026-12-26",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "lead": "Celsius ขายเครื่องดื่มชูกำลังไม่มีน้ำตาล โดยจ้างคนอื่นผลิตเป็นส่วนใหญ่และใช้เครือข่ายของ PepsiCo กระจายสินค้า ส่วนตัวเองทุ่มกับการสร้างแบรนด์ให้เป็นเครื่องดื่มของคนที่ใช้ชีวิต active",
  "sections": [
   {
@@ -41,15 +41,19 @@
    ]
   }
  ],
- "sourceNote": "สัดส่วนรายได้ที่ผ่าน PepsiCo อยู่ระหว่าง 43% ถึง 61% ในรายงานปี 2023 ถึง 2026",
+ "sourceNote": "สัดส่วนรายได้ที่ผ่าน PepsiCo อยู่ระหว่าง 43% ถึง 59% ในช่วงปี 2023 ถึง 2025 ตามรายงานประจำปี 2025 ของบริษัท",
  "sources": [
   {
    "t": "Celsius Holdings, Form 10-K (SEC)",
    "u": "https://www.sec.gov/Archives/edgar/data/1341766/000134176626000024/celh-20251231.htm"
   },
   {
-   "t": "สัดส่วนลูกค้าหญิงและชายของ Celsius (BevNET)",
-   "u": "https://www.bevnet.com/news/2022/once-overlooked-female-consumers-now-driving-growth-in-energy-drinks"
+   "t": "สัดส่วนลูกค้าหญิงและชายของ Celsius (BeverageDaily)",
+   "u": "https://www.beveragedaily.com/Article/2025/04/10/energy-drinks-can-do-better-to-target-women/"
+  },
+  {
+   "t": "การปรับแบรนด์และการร่วมทุนกับ PepsiCo (BeverageDaily)",
+   "u": "https://www.beveragedaily.com/Article/2024/03/28/The-secrets-to-success-Energy-drink-Celsius-on-building-a-better-for-you-lifestyle-brand"
   }
  ],
  "related": [

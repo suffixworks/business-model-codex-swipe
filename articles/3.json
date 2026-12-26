@@ -2,7 +2,7 @@
  "title": "โมเดลธุรกิจ DMart: ซูเปอร์มาร์เก็ตที่ยอมโตช้า เพื่อเป็นเจ้าของร้านตัวเอง",
  "description": "DMart ของ Avenue Supermarts ขายของถูกทุกวันได้เพราะเป็นเจ้าของร้านกว่า 8 ใน 10 สาขา มาดูว่าการไม่ต้องจ่ายค่าเช่าเปลี่ยนต้นทุนของธุรกิจอย่างไร",
  "published": "2026-12-26",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "lead": "DMart เป็นซูเปอร์มาร์เก็ตอินเดียของ Avenue Supermarts ที่ขายของราคาถูกทุกวัน บริษัททำได้เพราะเป็นเจ้าของร้านกว่า 8 ใน 10 สาขา จึงไม่ต้องเอากำไรไปจ่ายค่าเช่าเหมือนร้านทั่วไป",
  "sections": [
   {
@@ -50,6 +50,10 @@
   {
    "t": "Avenue Supermarts (Screener)",
    "u": "https://www.screener.in/company/DMART/consolidated"
+  },
+  {
+   "t": "DMart กับการจ่ายเงิน supplier และการเป็นเจ้าของร้าน (INDmoney)",
+   "u": "https://www.indmoney.com/blog/stocks/dmart-business-model-explained"
   }
  ],
  "related": [

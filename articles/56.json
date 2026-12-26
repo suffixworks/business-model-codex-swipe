@@ -2,7 +2,7 @@
  "title": "โมเดลธุรกิจ CATL: ขายแบตเตอรี่ให้ค่ายรถที่แข่งกันเองแทบทั้งวงการ",
  "description": "CATL ผลิตแบตเตอรี่ให้รถไฟฟ้าหลายค่ายที่แข่งกันเอง รายได้ราว 3 ใน 4 มาจากแบตเตอรี่รถ มาดูว่าทำไมชิ้นส่วนที่คนขับไม่เห็นถึงสำคัญกับทั้งวงการ",
  "published": "2026-12-26",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "lead": "CATL หาเงินจากการขายแบตเตอรี่ให้ผู้ผลิตรถไฟฟ้า ซึ่งเป็นรายได้ราว 3 ใน 4 ของบริษัท และขายแบตเตอรี่กักเก็บพลังงานเป็นขาที่สอง บริษัทไม่ต้องทายว่ารถค่ายไหนจะชนะ เพราะหลายค่ายที่แข่งกันล้วนเป็นลูกค้า",
  "sections": [
   {
@@ -80,8 +80,8 @@
    "u": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0520/11679004/sehk25050600059.pdf"
   },
   {
-   "t": "CarNewsChina: CATL reports 2025 financial results",
-   "u": "https://carnewschina.com/2026/03/10/catl-reports-record-breaking-financial-results-in-2025-with-10-billion-usd-net-profit/"
+   "t": "Fortune: CATL files for Hong Kong listing",
+   "u": "https://fortune.com/asia/2025/02/11/catl-files-hong-kong-listing-electric-vehicle-batteries/"
   }
  ],
  "related": [

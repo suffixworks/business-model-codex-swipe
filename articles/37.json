@@ -2,7 +2,7 @@
  "title": "โมเดลธุรกิจ Pro Medicus: ซอฟต์แวร์ดูภาพสแกนที่คิดเงินตามจำนวนการใช้",
  "description": "Pro Medicus ขายซอฟต์แวร์ Visage ให้โรงพยาบาลใช้เปิดภาพ CT และ MRI คิดเงินตามการใช้งาน มาดูว่าทำไมความเร็วอย่างเดียวถึงกลายเป็นธุรกิจที่กำไรสูง",
  "published": "2026-12-26",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "lead": "Pro Medicus มีรายได้จากค่าใช้ซอฟต์แวร์ Visage ซึ่งโรงพยาบาลใช้เปิดภาพ CT และ MRI ส่วนใหญ่คิดเงินตามจำนวนครั้งที่ใช้ภายใต้สัญญาหลายปี บริษัทชนะรายใหญ่ด้วยการทำเรื่องเดียวให้ดีมาก คือเปิดภาพได้เร็ว",
  "sections": [
   {
@@ -69,6 +69,10 @@
   {
    "t": "Pro Medicus, Annual Report FY2026 (ASX)",
    "u": "https://announcements.asx.com.au/asxpdf/20260818/pdf/072w8h7mqc909z.pdf"
+  },
+  {
+   "t": "KLAS Research, US Imaging Market and PACS Vendors",
+   "u": "https://engage.klasresearch.com/blog/the-us-imaging-market-is-hot-which-pacs-vendors-are-the-most-competitive/8348/"
   }
  ],
  "related": [

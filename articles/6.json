@@ -2,7 +2,7 @@
  "title": "โมเดลธุรกิจ Carvana: ขายรถมือสองออนไลน์ แต่กำไรก้อนใหญ่มาจากสินเชื่อ",
  "description": "Carvana รับซื้อ ซ่อม ขาย ปล่อยสินเชื่อ และส่งรถมือสองถึงบ้าน มาดูว่ารายได้มาจากไหน และทำไมส่วนที่เล็กที่สุดถึงทำกำไรราว 4 ใน 10 ส่วน",
  "published": "2026-12-26",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "lead": "Carvana ขายรถมือสองออนไลน์และส่งถึงบ้าน รายได้ราว 7 ใน 10 ส่วนมาจากการขายรถ แต่กำไรขั้นต้นราว 4 ใน 10 ส่วนมาจากสินเชื่อและบริการที่ขายพ่วงไปกับรถ",
  "sections": [
   {
@@ -72,6 +72,10 @@
   {
    "t": "Carvana, Shareholder Letter",
    "u": "https://investors.carvana.com/~/media/Files/C/Carvana-IR/documents/cvna-shareholder-letter-q4-2025.pdf"
+  },
+  {
+   "t": "หนี้ที่ใช้ซื้อ ADESA (Motley Fool)",
+   "u": "https://www.fool.com/investing/2022/04/28/why-carvana-shares-plunged-11-today"
   }
  ],
  "related": [

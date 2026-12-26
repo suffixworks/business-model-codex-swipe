@@ -2,7 +2,7 @@
  "title": "โมเดลธุรกิจ Waste Management (WM): เก็บขยะ แล้วเก็บเงินคู่แข่งที่ต้องมาใช้หลุมของตัวเอง",
  "description": "Waste Management (WM) เก็บขยะในอเมริกาเหนือและเป็นเจ้าของหลุมฝังกลบจำนวนมาก มาดูว่ารายได้มาจากไหน และทำไมบริษัทเก็บขยะรายอื่นต้องจ่ายเงินให้",
  "published": "2026-12-26",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "lead": "Waste Management หรือ WM มีรายได้หลักจากค่าเก็บขยะตามสัญญา และมีอีกก้อนจากหลุมฝังกลบซึ่งเก็บเงินทุกคนที่เอาขยะมาทิ้ง รวมถึงบริษัทเก็บขยะรายอื่นที่ไม่มีหลุมของตัวเอง",
  "sections": [
   {
@@ -89,8 +89,8 @@
    "u": "https://sec.gov/Archives/edgar/data/823768/000155837024001049/wm-20231231x10k.htm"
   },
   {
-   "t": "Waste360, Solid Waste Disposal Trends",
-   "u": "https://www.waste360.com/mag/waste_solid_waste_disposal"
+   "t": "US EPA, List of Municipal Solid Waste Landfills",
+   "u": "https://archive.epa.gov/epawaste/nonhaz/municipal/web/pdf/intro.pdf"
   }
  ],
  "related": [

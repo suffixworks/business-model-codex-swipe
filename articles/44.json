@@ -2,7 +2,7 @@
  "title": "โมเดลธุรกิจ NAURA: คนขายเครื่องจักรที่โรงงานชิปจีนต้องพึ่ง",
  "description": "NAURA ขายเครื่องจักรให้โรงงานผลิตชิปในจีน รายได้กว่า 9 ใน 10 ส่วนมาจากเครื่องจักร มาดูว่าทำไมคนขายเครื่องมือถึงได้เปรียบคนที่แข่งกันผลิตชิป",
  "published": "2026-12-26",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "lead": "NAURA Technology มีรายได้กว่า 9 ใน 10 ส่วนจากการขายเครื่องจักร โดยเฉพาะเครื่องที่ใช้ในโรงงานผลิตชิปของจีน บริษัทไม่ต้องลุ้นว่าชิปของใครจะขายดี เพราะทุกโรงงานที่อยากผลิตชิปต้องมีเครื่องจักรก่อน",
  "sections": [
   {
@@ -72,8 +72,8 @@
    "u": "https://m.gelonghui.com/news/5228431"
   },
   {
-   "t": "The Standard, SMIC 2025 results",
-   "u": "https://www.thestandard.com.hk/finance/article/327823/SMICs-profit-surges-39pc-last-year-sees-above-average-sales-growth-for-2026"
+   "t": "SMIC, ผลประกอบการประจำปี 2025 (HKEX)",
+   "u": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032601294.pdf"
   }
  ],
  "related": [

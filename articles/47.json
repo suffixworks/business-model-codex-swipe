@@ -2,7 +2,7 @@
  "title": "โมเดลธุรกิจ SF Express: ขนส่งจีนที่ตั้งราคาแพงกว่า และลูกค้ายังยอมจ่าย",
  "description": "SF Express หรือ SF Holding มีรายได้ต่อชิ้นสูงกว่าคู่แข่งจีนหลายเท่า เพราะคุมเครือข่ายเองตั้งแต่สาขาถึงเครื่องบิน มาดูว่ารายได้มาจากไหน",
  "published": "2026-12-26",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "lead": "SF Express ของ SF Holding หาเงินจากการส่งของที่ต้องถึงเร็วและห้ามพลาด บริการส่งด่วนแบบกำหนดเวลาทำรายได้กว่า 4 ใน 10 ส่วนของบริษัท และรายได้ต่อชิ้นสูงกว่าขนส่งแบบแฟรนไชส์ในจีนหลายเท่า เพราะบริษัทคุมเครือข่ายเอง",
  "sections": [
   {
@@ -72,19 +72,19 @@
    ]
   }
  ],
- "sourceNote": "สัดส่วนรายได้คำนวณจากผลประกอบการปี 2025 ของบริษัท รายได้ต่อชิ้นของ SF และคู่แข่งอ้างอิงข้อมูลปี 2025 จากบทวิเคราะห์อุตสาหกรรม",
+ "sourceNote": "สัดส่วนรายได้คำนวณจากผลประกอบการปี 2025 ของบริษัท รายได้ต่อชิ้นของ SF คำนวณจากรายได้ที่ไม่รวมซัพพลายเชนและระหว่างประเทศ หารด้วยจำนวนพัสดุปี 2025 ส่วนของคู่แข่งมาจากข้อมูลปี 2025 ในบทวิเคราะห์อุตสาหกรรม",
  "sources": [
   {
-   "t": "SF Holding, 2025 Annual Results",
-   "u": "https://www.prnewswire.com/apac/news-releases/sf-holding-announces-2025-annual-results-delivering-record-profitability-and-enhanced-shareholder-returns-302728928.html"
+   "t": "SF Holding, ผลประกอบการประจำปี 2025 (HKEX)",
+   "u": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0409/2026040900571.pdf"
   },
   {
    "t": "CKGSB Knowledge, SF Express",
    "u": "https://english.ckgsb.edu.cn/knowledge/article/sf-express-vies-for-greater-market-share/"
   },
   {
-   "t": "Yicai Global, Ezhou cargo hub",
-   "u": "https://www.yicaiglobal.com/news/china-first-specialized-air-cargo-hub-completes-test-flights"
+   "t": "Tiger Brokers, รายได้ต่อชิ้นของขนส่งกลุ่มแฟรนไชส์ปี 2025",
+   "u": "https://www.itiger.com/news/1105969686"
   }
  ],
  "related": [

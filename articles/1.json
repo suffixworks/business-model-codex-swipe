@@ -2,7 +2,7 @@
  "title": "โมเดลธุรกิจ Auddia: เก็บเงินจากศิลปินที่อยากมีคนฟัง แทนที่จะเก็บจากผู้ฟัง",
  "description": "Auddia ใช้ AI หาช่วงโฆษณาในวิทยุ แล้วเปลี่ยนช่วงนั้นเป็นพื้นที่ให้ศิลปินอิสระจ่ายเงินเพื่อให้เพลงถูกเล่น มาดูว่าทำไมถึงเปลี่ยนฝั่งคนจ่ายเงิน",
  "published": "2026-12-26",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "lead": "Auddia มี AI ที่ฟังวิทยุแล้วแยกได้ว่าช่วงไหนเป็นโฆษณา บริษัทเอาช่วงนั้นมาใส่เพลงของศิลปินอิสระแทน แล้วเก็บค่าสมาชิกจากศิลปินที่อยากให้คนได้ยินเพลงของตัวเอง",
  "sections": [
   {
@@ -42,8 +42,8 @@
  ],
  "sources": [
   {
-   "t": "Auddia เปิดตัวค่าสมาชิก Discovr Radio (Barchart)",
-   "u": "https://www.barchart.com/story/news/3055348/auddia-launches-discovr-radio-monthly-subscription-model-advancing-shift-toward-recurring-revenue"
+   "t": "Auddia ประกาศเปลี่ยนมาเก็บเงินจากศิลปิน (Seeking Alpha)",
+   "u": "https://seekingalpha.com/pr/20206084-auddia-announces-new-b2b-business-model-with-strategic-shift-to-ai-driven-music-discovery"
   },
   {
    "t": "Auddia, รายงานประจำปี Form 10-K (Stock Titan)",

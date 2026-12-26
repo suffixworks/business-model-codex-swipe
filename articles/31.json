@@ -2,7 +2,7 @@
  "title": "โมเดลธุรกิจ Lemonade: ประกันที่พยายามไม่ยืนคนละฝั่งกับลูกค้า",
  "description": "Lemonade ขายประกันผ่านแอปและมีโครงการ Giveback ที่บริจาคเงินให้องค์กรที่ลูกค้าเลือก มาดูว่าบริษัทมีรายได้จากอะไร และโครงสร้างนี้มีข้อจำกัดตรงไหน",
  "published": "2026-12-26",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "lead": "Lemonade เป็นบริษัทประกันในสหรัฐอเมริกาที่มีรายได้หลักจากเบี้ยประกัน บริษัทพยายามลดความรู้สึกว่าผู้รับประกันอยู่คนละฝั่งกับลูกค้า ด้วยการสื่อสารว่าเก็บค่าดำเนินการแบบคงที่ และมีโครงการ Giveback บริจาคเงินให้องค์กรที่ลูกค้าเลือก",
  "sections": [
   {
@@ -80,8 +80,8 @@
    "u": "https://www.sec.gov/Archives/edgar/data/1691421/000169142126000016/lmnd-20251231.htm"
   },
   {
-   "t": "Lemonade, 2025 Giveback",
-   "u": "https://www.lemonade.com/investor/news/2025-giveback"
+   "t": "FinTech Global, Lemonade donates $2.1m to nonprofits",
+   "u": "https://fintech.global/2025/07/15/lemonade-donates-2-1m-to-nonprofits/"
   }
  ],
  "related": [

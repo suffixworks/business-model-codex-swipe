@@ -2,7 +2,7 @@
  "title": "โมเดลธุรกิจ Infosys: ส่งงานซอฟต์แวร์ข้ามประเทศ โดยแก้เรื่องความไว้ใจก่อนราคา",
  "description": "Infosys รับพัฒนาและดูแลระบบ IT ให้องค์กรในอเมริกาและยุโรป โดยใช้ทีมในอินเดียเป็นฐาน มาดูว่ากำไรมาจากไหน และทำให้ลูกค้ากล้าส่งงานข้ามโลกได้อย่างไร",
  "published": "2026-12-26",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "lead": "Infosys มีรายได้จากการรับพัฒนาและดูแลระบบ IT ให้องค์กรใหญ่ในต่างประเทศ โดยใช้วิศวกรในอินเดียซึ่งมีค่าแรงต่ำกว่าประเทศของลูกค้า ส่วนต่างนี้กลายเป็นธุรกิจได้เพราะบริษัททำให้ลูกค้าเชื่อว่างานที่ส่งไปอีกซีกโลกจะออกมาตามที่ตกลงกัน",
  "sections": [
   {
@@ -29,7 +29,7 @@
      ],
      [
       "ยุโรป",
-      "ประมาณ 33%"
+      "ประมาณ 32%"
      ],
      [
       "ประเทศอื่นๆ",
@@ -68,15 +68,15 @@
    ]
   }
  ],
- "sourceNote": "สัดส่วนรายได้ตามภูมิภาคอ้างอิงทั้งปีและไตรมาส 4 ของปีบัญชี 2026 ส่วนกำไรจากการดำเนินงานคิดจากทั้งปี (สิ้นสุดมีนาคม 2026)",
+ "sourceNote": "สัดส่วนรายได้ตามภูมิภาคและกำไรจากการดำเนินงานอ้างอิงทั้งปีบัญชี 2026 (สิ้นสุดมีนาคม 2026)",
  "sources": [
   {
    "t": "Infosys FY26 results (PR Newswire)",
    "u": "https://tools.prnewswire.com/en-us/live/20823/release/20260423EN40867"
   },
   {
-   "t": "Infosys Q4 FY26 revenue by geography (Zee Business)",
-   "u": "https://www.zeebiz.com/market-news/news-infosys-q4fy26-results-guidance-deal-wins-ai-focus-ceo-salil-parekh-commentary-corporate-action-key-takeaways-from-infy-earnings-394177"
+   "t": "Infosys, Integrated Annual Report FY2026 (NSE)",
+   "u": "https://nsearchives.nseindia.com/annual_reports/AR_29297_INFY_2025_2026_A_8985010_29052026200926.pdf"
   },
   {
    "t": "Infosys, Form F-3 (SEC)",

@@ -2,7 +2,7 @@
  "title": "โมเดลธุรกิจ Asian Paints: ขายสีให้ชนะด้วยการเดาว่าร้านไหนจะขายอะไร",
  "description": "Asian Paints ผู้ผลิตสีรายใหญ่ของอินเดีย ส่งของตรงถึงร้านและใช้ข้อมูลคาดการณ์ว่าเฉดไหนจะขายดีที่ไหน มาดูว่าระบบนี้ทำให้ได้เปรียบอย่างไร",
  "published": "2026-12-26",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "lead": "Asian Paints มีรายได้กว่า 8 ใน 10 ส่วนจากสีทาบ้านและของแต่งบ้านในอินเดีย บริษัทได้เปรียบเพราะส่งของตรงถึงร้านและคาดการณ์ได้ว่าร้านไหนต้องใช้สีอะไร ร้านจึงมีของขายโดยไม่ต้องแบกสต็อกมาก",
  "sections": [
   {
@@ -77,8 +77,8 @@
    "u": "https://www.asianpaints.com/content/annualreport/annual-report-25-26.html"
   },
   {
-   "t": "SAS, Asian Paints demand forecasting",
-   "u": "https://www.sas.com/en_in/customers/asian-paints-forecasting-analytics-in.html"
+   "t": "Upstox, What gives Asian Paints an edge",
+   "u": "https://upstox.com/news/upstox-originals/stocks/what-gives-asian-paints-an-edge-over-its-peers/article-102906"
   },
   {
    "t": "Harvard Digital Initiative, Asian Paints",

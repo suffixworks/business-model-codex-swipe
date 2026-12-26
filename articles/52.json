@@ -2,7 +2,7 @@
  "title": "โมเดลธุรกิจ UnitedHealth Group: บริษัทประกันที่เป็นเจ้าของปลายทางของเงิน",
  "description": "UnitedHealth Group มีทั้งประกันสุขภาพ คลินิก และธุรกิจยาในเครือ มาดูว่ารายได้มาจากไหน และการเก็บงานไว้ในบ้านตัวเองมีทั้งข้อดีและความเสี่ยงอย่างไร",
  "published": "2026-12-26",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "lead": "UnitedHealth Group มีรายได้จากสองขา คือเบี้ยประกันสุขภาพของ UnitedHealthcare และบริการสุขภาพของ Optum ทั้งคลินิก ธุรกิจยา และข้อมูล เงินส่วนหนึ่งที่ฝั่งประกันจ่ายออกจึงกลับมาเป็นรายได้ของบริษัทในเครือเดียวกัน",
  "sections": [
   {
@@ -36,7 +36,7 @@
      ],
      [
       "Optum Health",
-      "ประมาณ 17%",
+      "ประมาณ 16%",
       "คลินิกและการดูแลผู้ป่วย"
      ],
      [
@@ -83,8 +83,8 @@
    "u": "https://sph.brown.edu/news/2025-11-10/unitedhealthcare-optum-payments"
   },
   {
-   "t": "Health Affairs",
-   "u": "https://www.healthaffairs.org/doi/abs/10.1377/hlthaff.2025.00155"
+   "t": "Healthcare Dive, สรุปงานวิจัยใน Health Affairs",
+   "u": "https://www.healthcaredive.com/news/unitedhealthcare-pays-optum-doctors-more-than-other-doctors-study/804600/"
   }
  ],
  "related": [

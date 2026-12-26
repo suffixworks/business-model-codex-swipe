@@ -2,7 +2,7 @@
  "title": "โมเดลธุรกิจ PB Fintech (Policybazaar): ให้คนเทียบประกันฟรี แล้วเก็บเงินจากบริษัทประกัน",
  "description": "PB Fintech เจ้าของ Policybazaar ให้คนอินเดียเทียบประกันหลายบริษัทในที่เดียวโดยไม่คิดเงิน มาดูว่ารายได้มาจากไหน และความเป็นกลางสำคัญอย่างไร",
  "published": "2026-12-26",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "lead": "PB Fintech ทำเงินจากค่าคอมมิชชันที่บริษัทประกันจ่ายเมื่อมีคนซื้อกรมธรรม์ผ่าน Policybazaar คนซื้อเข้ามาเทียบแผนได้โดยไม่เสียค่าใช้จ่าย ส่วนบริษัทประกันยอมจ่ายเพราะลูกค้ามาเลือกซื้อกันอยู่ที่นี่",
  "sections": [
   {
@@ -26,12 +26,12 @@
     "rows": [
      [
       "นายหน้าประกัน",
-      "ประมาณ 90%",
+      "ราว 9 ใน 10",
       "บริษัทประกัน"
      ],
      [
       "สินเชื่อและอื่นๆ",
-      "ประมาณ 10%",
+      "ราว 1 ใน 10",
       "ธนาคาร ผู้ให้กู้"
      ]
     ]
@@ -64,15 +64,15 @@
    ]
   }
  ],
- "sourceNote": "สัดส่วนรายได้คำนวณจากผลประกอบการปีบัญชี 2026 ของบริษัท (สิ้นสุดมีนาคม 2026)",
+ "sourceNote": "สัดส่วนรายได้อ้างอิงผลประกอบการไตรมาส 4 ของปีบัญชี 2026 ของบริษัท (สิ้นสุดมีนาคม 2026)",
  "sources": [
   {
    "t": "PB Fintech, Management Discussions (IIFL)",
    "u": "https://www.indiainfoline.com/company/pb-fintech-ltd/management-discussions"
   },
   {
-   "t": "PB Fintech FY26 results (Trendlyne)",
-   "u": "https://trendlyne.com/posts/5626416/q4fy26-fy26-result-announced-for-pb-fintech-ltd"
+   "t": "PB Fintech Q4 FY26 results (Entrackr)",
+   "u": "https://entrackr.com/fintrackr/pb-fintech-reports-rs-2061-cr-revenue-in-q4-fy26-profit-rises-54-11806481"
   },
   {
    "t": "smallcase, IRDAI commission rules and Policybazaar",
