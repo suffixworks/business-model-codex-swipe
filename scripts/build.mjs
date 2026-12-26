@@ -34,6 +34,11 @@ types.sort((a, b) => ORDER.indexOf(a.slug) - ORDER.indexOf(b.slug));
 const typeOf = n => types.find(t => t.compare.some(c => c.n === n));
 const pillar = await readFile(join(ROOT, "pages/business-model.json"), "utf8").then(JSON.parse, () => null);
 
+const peersOf = n => {
+  const t = typeOf(n); if (!t) return [];
+  const ns = t.compare.map(c => c.n), i = ns.indexOf(n);
+  return [1, 2, 3].map(k => ns[(i + k) % ns.length]).filter((x, j, a) => x !== n && a.indexOf(x) === j);
+};
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const hash = s => createHash("sha1").update(s).digest("hex").slice(0, 10);
 const exists = p => access(p).then(() => true, () => false);
@@ -104,6 +109,7 @@ for (const [i, e] of eps.entries()) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="max-image-preview:large">
 <title>${esc(seoTitle)}</title>
 <meta name="description" content="${esc(seoDesc)}">
 <link rel="canonical" href="${url}">
@@ -159,6 +165,7 @@ ${art ? "" : swipe + "\n"}<a class="btn ghost" href="https://open.spotify.com/ep
 ${typeOf(e.n) ? `<a class="more" href="../../type/${typeOf(e.n).slug}/">ดูโมเดลธุรกิจ${esc(typeOf(e.n).name)}ทั้งหมด →</a>
 ` : ""}${art ? `${articleHtml(e, art)}
 ${swipe}
+` : ""}${!art && peersOf(e.n).length ? `<nav class="rel" aria-label="บริษัทในกลุ่มเดียวกัน"><h2>โมเดลธุรกิจ${esc(typeOf(e.n).name)}อื่นๆ</h2>${peersOf(e.n).map(n => eps.find(x => x.n === n)).filter(Boolean).map(x => `<a href="../${x.n}/"><b>${esc(searchName(x))}</b><span>${esc(x.hook)}</span></a>`).join("")}</nav>
 ` : ""}<nav class="pn" aria-label="คำถามอื่น">${prev ? `<a class="prev" href="../${prev.n}/"><small>← EP.${prev.n}</small><span>${esc(firstLine(prev))}</span></a>` : "<span></span>"}${next ? `<a class="next" href="../${next.n}/"><small>EP.${next.n} →</small><span>${esc(firstLine(next))}</span></a>` : ""}</nav>
 </main>
 <footer class="credit">Made by <a href="https://suffix.works" target="_blank" rel="noopener"><img src="../../img/suffix.svg" alt="SUFFIX" width="320" height="63"></a></footer>
@@ -188,6 +195,7 @@ const pageShell = ({ path, title, desc, base, crumbs, ld, body }) => `<!doctype 
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="max-image-preview:large">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${site}/${path}">
@@ -232,7 +240,7 @@ if (types.length) {
   const title = "โมเดลธุรกิจแยกตามประเภทธุรกิจ", desc = "เลือกประเภทธุรกิจที่สนใจ แล้วดูว่าบริษัทจริงในกลุ่มนั้นหาเงินจากอะไร และได้เปรียบตรงไหน";
   await writePage("type/", { title, desc, base: "../", crumbs: [["ประเภทธุรกิจ", "type/"]],
     ld: { "@type": "CollectionPage", url: `${site}/type/`, name: title, description: desc, inLanguage: "th" },
-    body: `<h1 class="name">${esc(title)}</h1>\n<p class="intro">${esc(desc)}</p>\n${typeLinks("")}` });
+    body: `<h1 class="name">${esc(title)}</h1>\n<p class="intro">${esc(desc)}</p>\n${pillar ? '<a class="more" href="../business-model/">Business Model คืออะไร →</a>\n' : ""}${typeLinks("")}` });
 }
 for (const t of types) {
   const rows = t.compare.map(c => ({ ...c, e: eps.find(e => e.n === c.n) })).filter(c => c.e);
@@ -248,7 +256,7 @@ ${sectionsHtml(t.sections)}
 <a class="btn ghost" href="../../?type=${t.slug}">ปัดเฉพาะคำถามกลุ่มนี้</a>
 <h2>คำถามที่ควรถามธุรกิจของคุณ</h2>
 <ul>${t.questions.map(q => `<li>${esc(q)}</li>`).join("")}</ul>
-</article>` });
+</article>${pillar ? '\n<a class="more" href="../../business-model/">Business Model คืออะไร →</a>' : ""}` });
 }
 if (pillar) {
   await writePage("business-model/", { title: pillar.title, desc: pillar.description, base: "../", crumbs: [["Business Model คืออะไร", "business-model/"]],
@@ -271,6 +279,7 @@ await writeFile(join(PUB, "ep", "index.html"), `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="max-image-preview:large">
 <title>${esc(listTitle)}</title>
 <meta name="description" content="${esc(listDesc)}">
 <link rel="canonical" href="${site}/ep/">
