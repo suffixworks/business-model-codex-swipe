@@ -94,7 +94,7 @@ const articleHtml = (e, a) => `<article class="story">
 <p class="by">โดย <a href="https://suffix.works" target="_blank" rel="noopener">SUFFIX</a></p>
 <p class="lead">${esc(a.lead)}</p>
 ${sectionsHtml(a.sections)}
-${a.sources?.length ? `<p class="src">ที่มา: ${a.sources.map(s => `<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>`).join(", ")} และ Business Model Codex EP.${e.n}${a.sourceNote ? `<br>${esc(a.sourceNote)}` : ""}</p>` : ""}
+${a.sources?.length ? `<p class="src">ที่มา: ${a.sources.map(s => `<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>`).join(", ")}${a.noEpisodeSource ? "" : ` และ Business Model Codex EP.${e.n}`}${a.sourceNote ? `<br>${esc(a.sourceNote)}` : ""}</p>` : ""}
 </article>
 ${a.related?.length ? `<nav class="rel" aria-label="โมเดลธุรกิจที่เกี่ยวข้อง"><h2>โมเดลธุรกิจที่เกี่ยวข้อง</h2>${a.related.map(n => eps.find(x => x.n === n)).filter(Boolean).map(x => `<a href="../${x.n}/"><b>${esc(searchName(x))}</b><span>${esc(x.hook)}</span></a>`).join("")}</nav>` : ""}`;
 for (const [i, e] of eps.entries()) {
